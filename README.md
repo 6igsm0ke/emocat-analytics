@@ -17,6 +17,8 @@ Sequence of an optimistic item move: [docs/move-item-sequence.png](docs/move-ite
 | ![Rollback](docs/screenshots/optimistic-rollback.png) | ![Notifications](docs/screenshots/notifications-bell.png) |
 | **Dark theme** | **Error state with retry** |
 | ![Dark dashboard](docs/screenshots/dashboard-dark.png) | ![Error state](docs/screenshots/error-state.png) |
+| **Admin: users, roles and classes** | |
+| ![Admin](docs/screenshots/admin.png) | |
 
 ## Features
 
@@ -27,6 +29,7 @@ Sequence of an optimistic item move: [docs/move-item-sequence.png](docs/move-ite
 | `dashboard` | KPIs, distribution of θ, emotional state before and after the test, class table, weekly sessions | Data visualisation (Recharts), stale-while-revalidate refresh |
 | `notifications` | Bell with unread count in the header, dropdown, inbox page, polling | A component that reacts to other features without importing them |
 | `settings` | Theme, notification preferences, mock API latency and failure rate | Persisted preferences, demo controls for loading and error states |
+| `admin` | Users (search, roles, activation, invitations) and class–teacher assignment, for administrators only | Server-side search and paging, pessimistic updates, role-based route guard |
 
 ## Quick start
 
@@ -37,7 +40,7 @@ npm install
 npm run dev          # http://localhost:5173
 ```
 
-Sign in with **teacher@emocat.dev / demo1234**.
+Sign in with **teacher@emocat.dev / demo1234**, or as an administrator with **admin@emocat.dev / demo1234** to see the *Admin* page.
 
 | Command | Purpose |
 | --- | --- |
@@ -109,15 +112,15 @@ These rules are enforced twice: by ESLint (`no-restricted-imports` per folder, s
 ## Testing
 
 ```
-Test Files  10 passed
-     Tests  33 passed
+Test Files  12 passed
+     Tests  43 passed
 ```
 
 | Level | Files | Covers |
 | --- | --- | --- |
-| Unit | `irt.test.js`, `itemBankSlice.test.js`, `dashboardSlice.test.js`, `httpClient.test.js`, `persistence.test.js` | 3PL formulas, optimistic update and rollback, late responses, stale analytics, error mapping |
+| Unit | `irt.test.js`, `itemBankSlice.test.js`, `dashboardSlice.test.js`, `adminSlice.test.js`, `httpClient.test.js`, `persistence.test.js` | 3PL formulas, optimistic update and rollback, pessimistic update, late responses, stale analytics, error mapping |
 | Store | `listeners.test.js` | Cross-feature rules with fully faked services (DI) |
-| Integration | `test/integration/*.test.jsx` | Real app and store against the MSW mock API: sign-in, dashboard loading/error/retry, item bank flows |
+| Integration | `test/integration/*.test.jsx` | Real app and store against the MSW mock API: sign-in, dashboard loading/error/retry, item bank flows, admin search/roles/invites and access by role |
 | Architecture | `test/architecture.test.js` | Dependency rules between layers |
 
 ## Design
