@@ -1,50 +1,99 @@
+/*
+ * EmoCAT palette: one ocean accent (deep sea blue-teal), cool neutrals, and three status colours
+ * taken from the shore: sea green, sand, coral. Fonts: Onest for text, Roboto Flex Black (wide)
+ * for page titles and big numbers. Both are loaded in index.html.
+ */
 :root {
-  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --radius: 10px;
-  --radius-sm: 6px;
+  --font-ui: 'Onest', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Roboto Flex', 'Onest', system-ui, sans-serif;
+
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 30px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
   --space-5: 24px;
   --space-6: 32px;
+  --space-7: 48px;
 
-  --bg: #f5f6fa;
+  --page: #ffffff;
   --surface: #ffffff;
-  --surface-2: #f0f2f7;
-  --border: #dfe3ec;
-  --text: #1c2130;
-  --text-muted: #5f6880;
-  --primary: #3b5bdb;
-  --primary-contrast: #ffffff;
-  --primary-soft: #e8edfc;
-  --success: #2b8a3e;
-  --success-soft: #e6f4ea;
-  --warning: #c77700;
-  --warning-soft: #fff4e0;
-  --danger: #c92a2a;
-  --danger-soft: #fdeaea;
-  --shadow: 0 1px 2px rgba(20, 30, 60, 0.06), 0 2px 8px rgba(20, 30, 60, 0.05);
+  --sunken: #f3f7f9;
+  --sunken-2: #e9f0f3;
+  --line: #e2e9ee;
+  --line-strong: #d3dee5;
+  --ink: #0e1c26;
+  --ink-2: #3d4c57;
+  --muted: #5b6b77;
+  --faint: #8597a4;
+
+  --accent: #0b6f8c;
+  --accent-hover: #085a72;
+  --accent-soft: #e6f2f5;
+  --accent-soft-hover: #d5e9ef;
+  --accent-deep: #064a5e;
+  --accent-line: #b6d8e2;
+  --on-accent: #ffffff;
+  --ring: rgba(11, 111, 140, 0.22);
+
+  --success: #13836b;
+  --success-soft: #e2f3ee;
+  --warning: #b26a0c;
+  --warning-soft: #fbf0df;
+  --danger: #cf4636;
+  --danger-soft: #fcebe8;
+  --danger-line: #f3c7c0;
+
+  /* Chart series: the accent, a grey-blue for "before", sand for a second measure. */
+  --chart-1: #0b6f8c;
+  --chart-2: #b3c6d0;
+  --chart-3: #d38a2c;
+
+  --shadow-card: 0 10px 30px rgba(6, 44, 61, 0.06);
+  --shadow-pop: 0 18px 40px rgba(6, 44, 61, 0.14);
+  --auth-panel: linear-gradient(180deg, #def0f5 0%, #f3f9fb 55%, #fbf1e3 100%);
   color-scheme: light;
 }
 
 :root[data-theme='dark'] {
-  --bg: #12151d;
-  --surface: #1a1f2b;
-  --surface-2: #232938;
-  --border: #2f3647;
-  --text: #e6e9f2;
-  --text-muted: #9aa3ba;
-  --primary: #7b93f2;
-  --primary-contrast: #0f1320;
-  --primary-soft: #26304d;
-  --success: #69c47c;
-  --success-soft: #1d3324;
-  --warning: #f0a83a;
-  --warning-soft: #3a2d17;
-  --danger: #f27474;
-  --danger-soft: #3b1f22;
-  --shadow: none;
+  --page: #0a141b;
+  --surface: #0f1c25;
+  --sunken: #132430;
+  --sunken-2: #1a2e3b;
+  --line: #1f3341;
+  --line-strong: #29404f;
+  --ink: #e3edf2;
+  --ink-2: #bccbd4;
+  --muted: #93a8b5;
+  --faint: #6e8594;
+
+  --accent: #4cb4d0;
+  --accent-hover: #6cc5dd;
+  --accent-soft: #12303c;
+  --accent-soft-hover: #183c4a;
+  --accent-deep: #a6ddeb;
+  --accent-line: #24566b;
+  --on-accent: #06151c;
+  --ring: rgba(76, 180, 208, 0.3);
+
+  --success: #4cc2a0;
+  --success-soft: #10302a;
+  --warning: #e6a24a;
+  --warning-soft: #33260f;
+  --danger: #f07d6f;
+  --danger-soft: #3a1d1a;
+  --danger-line: #5a2a25;
+
+  --chart-1: #4cb4d0;
+  --chart-2: #3f5a69;
+  --chart-3: #e6a24a;
+
+  --shadow-card: none;
+  --shadow-pop: 0 18px 40px rgba(0, 0, 0, 0.45);
+  --auth-panel: linear-gradient(180deg, #11323e 0%, #0f1f28 55%, #2a2216 100%);
   color-scheme: dark;
 }
 
@@ -56,22 +105,33 @@
 
 body {
   margin: 0;
-  font-family: var(--font);
+  font-family: var(--font-ui);
   font-size: 15px;
   line-height: 1.5;
-  background: var(--bg);
-  color: var(--text);
+  background: var(--page);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 h1,
 h2,
 h3 {
-  line-height: 1.25;
+  line-height: 1.2;
+  margin: 0;
+}
+
+p {
   margin: 0;
 }
 
 a {
-  color: var(--primary);
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+a:hover {
+  color: var(--accent-hover);
 }
 
 button,
@@ -83,6 +143,15 @@ textarea {
 }
 
 :focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+::selection {
+  background: var(--accent-soft-hover);
+}
+
+input[type='range'],
+input[type='checkbox'] {
+  accent-color: var(--accent);
 }

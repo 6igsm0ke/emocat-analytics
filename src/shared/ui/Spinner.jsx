@@ -3,7 +3,10 @@ import styles from './ui.module.css';
 export function Spinner({ label = 'Loading…' }) {
   return (
     <div className={styles.spinnerWrap} role="status" aria-live="polite">
-      <span className={styles.spinner} aria-hidden="true" />
+      <svg className={styles.spinner} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" stroke="currentColor" strokeOpacity="0.2" strokeWidth="3" />
+        <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+      </svg>
       <span>{label}</span>
     </div>
   );

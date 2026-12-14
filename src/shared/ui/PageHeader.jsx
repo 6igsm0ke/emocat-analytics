@@ -1,13 +1,14 @@
 import styles from './ui.module.css';
 
-export function PageHeader({ title, subtitle, actions }) {
+export function PageHeader({ eyebrow, title, subtitle, actions }) {
   return (
     <header className={styles.pageHeader}>
-      <div>
+      <div className={styles.pageHeaderText}>
+        {eyebrow && <span className={styles.eyebrow}>{eyebrow}</span>}
         <h1 className={styles.pageTitle}>{title}</h1>
         {subtitle && <p className={styles.pageSubtitle}>{subtitle}</p>}
       </div>
-      {actions && <div>{actions}</div>}
+      {actions && <div className={styles.pageActions}>{actions}</div>}
     </header>
   );
 }
