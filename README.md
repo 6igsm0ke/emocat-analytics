@@ -109,16 +109,20 @@ These rules are enforced twice: by ESLint (`no-restricted-imports` per folder, s
 ## Testing
 
 ```
-Test Files  9 passed
-     Tests  30 passed
+Test Files  10 passed
+     Tests  33 passed
 ```
 
 | Level | Files | Covers |
 | --- | --- | --- |
-| Unit | `irt.test.js`, `itemBankSlice.test.js`, `httpClient.test.js`, `persistence.test.js` | 3PL formulas, optimistic update and rollback, late responses, error mapping |
+| Unit | `irt.test.js`, `itemBankSlice.test.js`, `dashboardSlice.test.js`, `httpClient.test.js`, `persistence.test.js` | 3PL formulas, optimistic update and rollback, late responses, stale analytics, error mapping |
 | Store | `listeners.test.js` | Cross-feature rules with fully faked services (DI) |
 | Integration | `test/integration/*.test.jsx` | Real app and store against the MSW mock API: sign-in, dashboard loading/error/retry, item bank flows |
 | Architecture | `test/architecture.test.js` | Dependency rules between layers |
+
+## Design
+
+One ocean accent (deep sea blue-teal) on cool neutrals, with sea green, sand and coral for status. Text is set in Onest, page titles and big numbers in Roboto Flex Black. Pages are not stacks of cards: sections lie on the page, split by hairlines, under a top app bar. Every colour is a CSS variable in `src/shared/ui/theme.css`, so the dark theme and the charts follow the same tokens.
 
 ## Tech stack
 
