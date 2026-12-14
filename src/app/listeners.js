@@ -1,4 +1,5 @@
 import { isAnyOf } from '@reduxjs/toolkit';
+import { inviteUser, roleLabel } from '@/features/admin';
 import { login, restoreSession, selectCurrentUser, sessionExpired } from '@/features/auth';
 import { analyticsInvalidated } from '@/features/dashboard';
 import { createItem, deleteItem, statusLabel, updateItemStatus } from '@/features/item-bank';
@@ -44,6 +45,22 @@ export function registerListeners(startListening, options = {}) {
         notificationPushed({
           title: 'Draft item added',
           message: `“${action.payload.stem}” was added to Drafts.`,
+          now: api.extra.clock.now(),
+        }),
+      );
+    },
+  });
+
+  // Admin → Notifications: confirm that the invited colleague can now sign in.
+  startListening({
+    actionCreator: inviteUser.fulfilled,
+    effect: (action, api) => {
+      const user = action.payload;
+      api.dispatch(
+        notificationPushed({
+          title: 'User invited',
+          message: `${user.name} (${roleLabel(user.role)}) can now sign in.`,
+          kind: 'success',
           now: api.extra.clock.now(),
         }),
       );

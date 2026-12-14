@@ -1,3 +1,4 @@
+import { createAdminApi } from '@/features/admin';
 import { createAuthApi } from '@/features/auth';
 import { createAnalyticsApi } from '@/features/dashboard';
 import { createItemBankApi } from '@/features/item-bank';
@@ -13,6 +14,7 @@ import { consoleLogger, systemClock } from '@/shared/lib';
  *   & import('@/features/item-bank').ItemBankDeps
  *   & import('@/features/dashboard').DashboardDeps
  *   & import('@/features/notifications').NotificationsDeps
+ *   & import('@/features/admin').AdminDeps
  *   & import('@/shared/lib/di/SharedServices').SharedServices} AppServices
  */
 
@@ -31,6 +33,7 @@ export function createAppServices(config) {
     itemBankApi: createItemBankApi(http),
     analyticsApi: createAnalyticsApi(http),
     notificationsApi: createNotificationsApi(http),
+    adminApi: createAdminApi(http),
     clock: config.clock ?? systemClock,
     logger: config.logger ?? consoleLogger,
   };

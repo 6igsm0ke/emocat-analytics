@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { createBrowserRouter, createMemoryRouter, Navigate, Outlet } from 'react-router-dom';
-import { LoginPage, ProfilePage, RequireAuth } from '@/features/auth';
+import { AdminPage } from '@/features/admin';
+import { LoginPage, ProfilePage, RequireAuth, RequireRole } from '@/features/auth';
 import { DashboardPage } from '@/features/dashboard';
 import { ItemBankPage } from '@/features/item-bank';
 import { NotificationsPage } from '@/features/notifications';
@@ -16,6 +17,7 @@ const ItemBank = lazy(ItemBankPage);
 const Notifications = lazy(NotificationsPage);
 const Profile = lazy(ProfilePage);
 const Settings = lazy(SettingsPage);
+const Admin = lazy(AdminPage);
 
 export const routes = [
   {
@@ -40,6 +42,15 @@ export const routes = [
           { path: 'notifications', element: <Notifications /> },
           { path: 'profile', element: <Profile /> },
           { path: 'settings', element: <Settings /> },
+          {
+            path: 'admin',
+            // The guard renders first, so a teacher never even downloads the admin chunk.
+            element: (
+              <RequireRole role="admin">
+                <Admin />
+              </RequireRole>
+            ),
+          },
           { path: '*', element: <NotFound /> },
         ],
       },

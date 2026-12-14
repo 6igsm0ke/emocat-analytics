@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import { useSelector } from 'react-redux';
 import { Link, NavLink, Outlet } from 'react-router-dom';
-import { UserMenu } from '@/features/auth';
+import { selectIsAdmin, UserMenu } from '@/features/auth';
 import { NotificationBell, selectUnreadCount } from '@/features/notifications';
 import { selectPollIntervalMs } from '@/features/settings';
 import { env } from '@/shared/config/env';
@@ -13,12 +13,15 @@ const NAV = [
   { to: '/items', label: 'Item bank' },
   { to: '/notifications', label: 'Notifications' },
   { to: '/settings', label: 'Settings' },
+  { to: '/admin', label: 'Admin', adminOnly: true },
 ];
 
 /** Application shell. It composes widgets from several features without them knowing about each other. */
 export function AppLayout() {
   const unread = useSelector(selectUnreadCount);
   const pollIntervalMs = useSelector(selectPollIntervalMs);
+  const isAdmin = useSelector(selectIsAdmin);
+  const nav = NAV.filter((item) => !item.adminOnly || isAdmin);
 
   return (
     <div className={styles.shell}>
@@ -29,7 +32,7 @@ export function AppLayout() {
             EmoCAT
           </Link>
           <nav className={styles.nav} aria-label="Main">
-            {NAV.map((item) => (
+            {nav.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
