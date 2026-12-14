@@ -57,13 +57,16 @@ export function ItemBoardContainer({ subjectId }) {
 
   return (
     <div className={styles.stack}>
-      <Card>
+      <Card variant="sunken" title="Add an item">
         <NewItemForm subjectId={subjectId} onCreate={handleCreate} />
       </Card>
       {mutationError && (
         <div className={styles.banner} role="alert">
-          <span>{mutationError}</span>
-          <Button variant="ghost" size="small" onClick={() => dispatch(mutationErrorDismissed())}>
+          <span className={styles.bannerIcon} aria-hidden="true">
+            !
+          </span>
+          <span className={styles.bannerText}>{mutationError}</span>
+          <Button variant="secondary" size="small" onClick={() => dispatch(mutationErrorDismissed())}>
             Dismiss
           </Button>
         </div>

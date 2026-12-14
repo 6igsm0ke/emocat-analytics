@@ -41,6 +41,7 @@ export function NewItemForm({ subjectId, onCreate }) {
       <Button type="submit" disabled={submitting || !valid}>
         {submitting ? 'Adding…' : 'Add draft'}
       </Button>
+      <p className={styles.newItemHint}>A new item starts as a draft. Its parameters are re-estimated once it has pilot responses.</p>
     </form>
   );
 }

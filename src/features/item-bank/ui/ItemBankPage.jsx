@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 import { Navigate, useParams } from 'react-router-dom';
 import { useDocumentTitle } from '@/shared/hooks';
 import { useAppDispatch } from '@/shared/lib';
-import { AsyncView, Card, EmptyState, PageHeader } from '@/shared/ui';
+import { AsyncView, EmptyState, PageHeader } from '@/shared/ui';
 import { fetchSubjects, selectSubjects, selectSubjectsRequest } from '../model/itemBankSlice';
 import { ItemBoardContainer } from './ItemBoardContainer';
 import { SubjectList } from './SubjectList';
@@ -30,7 +30,8 @@ export default function ItemBankPage() {
   return (
     <>
       <PageHeader
-        title={active ? `${active.name} · item bank` : 'Item bank'}
+        eyebrow="Item bank"
+        title={active ? active.name : 'Item bank'}
         subtitle={active?.description ?? 'Test items and their IRT parameters.'}
       />
       <AsyncView
@@ -44,9 +45,10 @@ export default function ItemBankPage() {
           <EmptyState title="No subjects yet" />
         ) : (
           <div className={styles.layout}>
-            <Card title="Subjects">
+            <aside className={styles.rail}>
+              <h2 className={styles.railTitle}>Subjects</h2>
               <SubjectList subjects={subjects} />
-            </Card>
+            </aside>
             {active && <ItemBoardContainer key={active.id} subjectId={active.id} />}
           </div>
         )}

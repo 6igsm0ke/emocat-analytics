@@ -13,7 +13,7 @@ export function SubjectList({ subjects }) {
               className={({ isActive }) => `${styles.subjectLink} ${isActive ? styles.subjectLinkActive : ''}`}
             >
               <span className={styles.dot} style={{ background: subject.color }} aria-hidden="true" />
-              <span>
+              <span className={styles.subjectText}>
                 {subject.name}
                 <span className={styles.subjectMeta}>{subject.gradeBand}</span>
               </span>

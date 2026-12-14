@@ -21,7 +21,7 @@ const SUBJECTS = [
     name: 'Mathematics',
     description: 'Algebra, geometry and data handling for lower secondary school.',
     gradeBand: 'Grades 7–9',
-    color: '#4c6ef5',
+    color: '#0b6f8c',
     items: [
       ['Solve 3x + 7 = 22', 'Linear equations'],
       ['Which fraction is equivalent to 6/8?', 'Fractions'],
@@ -41,7 +41,7 @@ const SUBJECTS = [
     name: 'Reading literacy',
     description: 'Understanding, interpreting and evaluating texts.',
     gradeBand: 'Grades 7–9',
-    color: '#12b886',
+    color: '#2a9d8f',
     items: [
       ['Main idea of the passage “Steppe winters”', 'Main idea'],
       ['Infer the author’s purpose in the opinion text', 'Inference'],
@@ -61,7 +61,7 @@ const SUBJECTS = [
     name: 'Science',
     description: 'Physics, chemistry and biology concepts and scientific reasoning.',
     gradeBand: 'Grades 7–9',
-    color: '#f59f00',
+    color: '#e09a3e',
     items: [
       ['Which change of state releases heat?', 'States of matter'],
       ['Identify the independent variable in the experiment', 'Scientific method'],

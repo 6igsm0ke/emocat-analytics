@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { formatRelativeTime, useClock } from '@/shared/lib';
-import { Badge, Button } from '@/shared/ui';
+import { Badge, Chevron } from '@/shared/ui';
 import { difficultyBand, MIN_CALIBRATION_RESPONSES } from '../model/irt';
 import { ITEM_STATUSES } from '../model/types';
 import styles from './itemBank.module.css';
@@ -22,13 +22,13 @@ export const ItemCard = memo(function ItemCard({ item, pending, selected, onMove
       aria-busy={pending}
       aria-label={item.stem}
     >
+      <div className={styles.cardTop}>
+        <span className={styles.topic}>{item.topic}</span>
+        <Badge tone={bandTone[band]}>{band}</Badge>
+      </div>
       <button type="button" className={styles.stem} onClick={() => onSelect(item.id)} title="Show item curves">
         {item.stem}
       </button>
-      <div className={styles.cardMeta}>
-        <span>{item.topic}</span>
-        <Badge tone={bandTone[band]}>{band}</Badge>
-      </div>
       <dl className={styles.params} aria-label="IRT parameters">
         <div>
           <dt>a</dt>
@@ -49,28 +49,34 @@ export const ItemCard = memo(function ItemCard({ item, pending, selected, onMove
       </div>
       {needsResponses && <div className={styles.warn}>Needs {MIN_CALIBRATION_RESPONSES - item.responses} more to activate</div>}
       <div className={styles.cardActions}>
-        <select
-          className={styles.statusSelect}
-          aria-label={`Status of ${item.stem}`}
-          value={item.status}
-          disabled={pending}
-          onChange={(e) => onMove(item.id, e.target.value)}
-        >
-          {ITEM_STATUSES.map((s) => (
-            <option key={s.value} value={s.value}>
-              {s.label}
-            </option>
-          ))}
-        </select>
-        <Button
-          variant="ghost"
-          size="small"
+        <span className={styles.statusControl}>
+          <select
+            className={styles.statusSelect}
+            aria-label={`Status of ${item.stem}`}
+            value={item.status}
+            disabled={pending}
+            onChange={(e) => onMove(item.id, e.target.value)}
+          >
+            {ITEM_STATUSES.map((s) => (
+              <option key={s.value} value={s.value}>
+                {s.label}
+              </option>
+            ))}
+          </select>
+          <Chevron className={styles.statusChevron} />
+        </span>
+        <button
+          type="button"
+          className={styles.iconButton}
           aria-label={`Delete ${item.stem}`}
+          title="Delete"
           onClick={() => onDelete(item.id)}
           disabled={pending}
         >
-          ✕
-        </Button>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" />
+          </svg>
+        </button>
       </div>
     </article>
   );

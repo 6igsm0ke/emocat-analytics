@@ -1,12 +1,12 @@
 import { useMemo } from 'react';
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { Badge, Button, Card } from '@/shared/ui';
+import { axisProps, Badge, Button, Card, chartColors, gridProps, tooltipProps } from '@/shared/ui';
 import { itemCurves } from '../model/irt';
 import { statusLabel } from '../model/types';
 import styles from './itemBank.module.css';
 
-const P_COLOR = '#4c6ef5';
-const I_COLOR = '#f08c00';
+const P_COLOR = chartColors.primary;
+const I_COLOR = chartColors.tertiary;
 
 /** Presenter: the item's characteristic curve P(θ) and information I(θ) from its 3PL parameters. */
 export function ItemDetail({ item, onClose }) {
@@ -14,15 +14,15 @@ export function ItemDetail({ item, onClose }) {
   const peak = curves.reduce((best, point) => (point.information > best.information ? point : best), curves[0]);
 
   return (
-    <Card aria-label="Item details">
+    <Card variant="boxed" aria-label="Item details">
       <div className={styles.detailHeader}>
-        <div>
+        <div className={styles.detailHeading}>
+          <span className={styles.detailMeta}>
+            {item.topic} <Badge>{statusLabel(item.status)}</Badge>
+          </span>
           <h2 className={styles.detailTitle}>{item.stem}</h2>
-          <div className={styles.note}>
-            {item.topic} · <Badge>{statusLabel(item.status)}</Badge>
-          </div>
         </div>
-        <Button variant="ghost" size="small" onClick={onClose}>
+        <Button variant="secondary" size="small" onClick={onClose}>
           Close
         </Button>
       </div>
@@ -57,32 +57,25 @@ export function ItemDetail({ item, onClose }) {
         <div>
           <div className={styles.chartBox}>
             <ResponsiveContainer>
-              <LineChart data={curves} margin={{ top: 8, right: 8, left: -8, bottom: 4 }}>
-                <CartesianGrid stroke="var(--border)" vertical={false} />
-                <XAxis
-                  dataKey="theta"
-                  type="number"
-                  domain={[-3, 3]}
-                  ticks={[-3, -2, -1, 0, 1, 2, 3]}
-                  tick={{ fill: 'var(--text-muted)', fontSize: 12 }}
-                  stroke="var(--border)"
+              <LineChart data={curves} margin={{ top: 8, right: 0, left: -12, bottom: 4 }}>
+                <CartesianGrid {...gridProps} />
+                <XAxis dataKey="theta" type="number" domain={[-3, 3]} ticks={[-3, -2, -1, 0, 1, 2, 3]} {...axisProps} />
+                <YAxis yAxisId="p" domain={[0, 1]} {...axisProps} />
+                <YAxis yAxisId="i" orientation="right" {...axisProps} />
+                <Tooltip
+                  {...tooltipProps}
+                  cursor={{ stroke: 'var(--line-strong)' }}
+                  formatter={(value) => Number(value).toFixed(3)}
+                  labelFormatter={(theta) => `θ = ${theta}`}
                 />
-                <YAxis yAxisId="p" domain={[0, 1]} tick={{ fill: 'var(--text-muted)', fontSize: 12 }} stroke="var(--border)" />
-                <YAxis
-                  yAxisId="i"
-                  orientation="right"
-                  tick={{ fill: 'var(--text-muted)', fontSize: 12 }}
-                  stroke="var(--border)"
-                />
-                <Tooltip formatter={(value) => Number(value).toFixed(3)} labelFormatter={(theta) => `θ = ${theta}`} />
-                <ReferenceLine yAxisId="p" x={item.irt.b} stroke="var(--text-muted)" strokeDasharray="4 4" />
+                <ReferenceLine yAxisId="p" x={item.irt.b} stroke="var(--faint)" strokeDasharray="4 4" />
                 <Line
                   yAxisId="p"
                   type="monotone"
                   dataKey="probability"
                   name="P(correct)"
                   stroke={P_COLOR}
-                  strokeWidth={2.5}
+                  strokeWidth={3}
                   dot={false}
                   isAnimationActive={false}
                 />
@@ -92,7 +85,7 @@ export function ItemDetail({ item, onClose }) {
                   dataKey="information"
                   name="Information"
                   stroke={I_COLOR}
-                  strokeWidth={2}
+                  strokeWidth={2.5}
                   dot={false}
                   isAnimationActive={false}
                 />
@@ -108,7 +101,9 @@ export function ItemDetail({ item, onClose }) {
               <span className={styles.swatch} style={{ background: I_COLOR }} />
               Information I(θ), right axis
             </span>
-            <span>dashed line: θ = b</span>
+            <span>
+              <span className={`${styles.swatch} ${styles.swatchDashed}`} />θ = b
+            </span>
           </div>
         </div>
       </div>

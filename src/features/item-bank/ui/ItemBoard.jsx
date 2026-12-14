@@ -9,6 +9,7 @@ export function ItemBoard({ columns, pendingIds, selectedId, onMove, onDelete, o
       {ITEM_STATUSES.map(({ value, label, hint }) => (
         <section key={value} className={styles.column} aria-label={label}>
           <header className={styles.columnHeader}>
+            <span className={`${styles.stageDot} ${styles[`stage_${value}`]}`} aria-hidden="true" />
             <span>{label}</span>
             <span className={styles.columnCount}>{columns[value].length}</span>
           </header>
@@ -25,6 +26,7 @@ export function ItemBoard({ columns, pendingIds, selectedId, onMove, onDelete, o
                 onSelect={onSelect}
               />
             ))}
+            {columns[value].length === 0 && <div className={styles.emptyColumn}>Nothing here</div>}
           </div>
         </section>
       ))}
