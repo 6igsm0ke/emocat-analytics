@@ -1,4 +1,4 @@
-import { Card } from '@/shared/ui';
+import { Card, Chevron } from '@/shared/ui';
 import { SettingRow } from './SettingRow';
 import styles from './settings.module.css';
 
@@ -31,23 +31,28 @@ export function NotificationSection({ notifyOnItemChanges, pollIntervalSec, onNo
       <SettingRow label="Item bank updates" hint="Show a notification when an item is created or changes status.">
         <input
           type="checkbox"
+          role="switch"
+          className={styles.switch}
           aria-label="Item bank updates"
           checked={notifyOnItemChanges}
           onChange={(e) => onNotifyChange(e.target.checked)}
         />
       </SettingRow>
       <SettingRow label="Check for new notifications" hint="How often the bell asks the server for updates.">
-        <select
-          aria-label="Polling interval"
-          className={styles.control}
-          value={pollIntervalSec}
-          onChange={(e) => onPollIntervalChange(Number(e.target.value))}
-        >
-          <option value={0}>Never</option>
-          <option value={15}>Every 15 seconds</option>
-          <option value={30}>Every 30 seconds</option>
-          <option value={60}>Every minute</option>
-        </select>
+        <span className={styles.selectWrap}>
+          <select
+            aria-label="Polling interval"
+            className={styles.control}
+            value={pollIntervalSec}
+            onChange={(e) => onPollIntervalChange(Number(e.target.value))}
+          >
+            <option value={0}>Never</option>
+            <option value={15}>Every 15 seconds</option>
+            <option value={30}>Every 30 seconds</option>
+            <option value={60}>Every minute</option>
+          </select>
+          <Chevron className={styles.chevron} />
+        </span>
       </SettingRow>
     </Card>
   );
@@ -55,7 +60,7 @@ export function NotificationSection({ notifyOnItemChanges, pollIntervalSec, onNo
 
 export function MockApiSection({ value, onChange }) {
   return (
-    <Card title="Mock API (demo controls)">
+    <Card title="Mock API" aside="demo controls">
       <SettingRow label="Response delay" hint="Makes loading states visible.">
         <div className={styles.range}>
           <input

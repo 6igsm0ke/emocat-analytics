@@ -22,6 +22,7 @@ export default function SettingsPage() {
   return (
     <>
       <PageHeader
+        eyebrow="Preferences"
         title="Settings"
         subtitle="Preferences are stored on this device."
         actions={
