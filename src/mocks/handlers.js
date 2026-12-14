@@ -1,6 +1,6 @@
 import { delay, http, HttpResponse } from 'msw';
 import { mockConfig } from './config';
-import { buildSummary, createDb } from './db';
+import { buildSummary, createDb, DEMO_PASSWORD } from './db';
 
 let db = createDb();
 
@@ -11,6 +11,9 @@ export function resetMockDb(now = new Date()) {
 
 const API = '*/api';
 const STATUSES = ['draft', 'pilot', 'active', 'retired'];
+const ROLES = ['teacher', 'psychologist', 'admin'];
+const JOB_TITLES = { teacher: 'Teacher', psychologist: 'School psychologist', admin: 'Administrator' };
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 /** Business rule of the backend: an item needs this many pilot responses before it can be activated. */
 export const MIN_RESPONSES_TO_ACTIVATE = 200;
 
@@ -24,9 +27,10 @@ async function simulateNetwork() {
   return null;
 }
 
+/** A deactivated account's token stops working at once: every request answers 401. */
 function authenticate(request) {
   const token = request.headers.get('Authorization')?.replace(/^Bearer\s+/i, '');
-  return db.users.find((u) => token === `mock-token-${u.id}`) ?? null;
+  return db.users.find((u) => u.active && token === `mock-token-${u.id}`) ?? null;
 }
 
 /** Wraps a handler with latency, failure injection and (optionally) authentication. */
@@ -40,6 +44,26 @@ function endpoint(handler, options = { auth: true }) {
   };
 }
 
+/** Like `endpoint`, but only an administrator may call it. */
+function adminEndpoint(handler) {
+  return endpoint((context) =>
+    context.user.role === 'admin' ? handler(context) : error(403, 'Only administrators can do this.'),
+  );
+}
+
+const isActiveTeacher = (user) => Boolean(user?.active && user.role === 'teacher');
+const activeTeachers = () =>
+  db.users
+    .filter(isActiveTeacher)
+    .map(({ id, name }) => ({ id, name }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+const studentCount = (classId) => new Set(db.sessions.filter((s) => s.classId === classId).map((s) => s.studentId)).size;
+const classView = (cls) => ({ ...cls, students: studentCount(cls.id) });
+const positiveInt = (value, fallback) => {
+  const n = Number.parseInt(value ?? '', 10);
+  return Number.isFinite(n) && n > 0 ? n : fallback;
+};
+
 const ESTIMATED_B = { easy: -1, medium: 0, hard: 1 };
 
 export const handlers = [
@@ -50,6 +74,8 @@ export const handlers = [
         const body = await request.json();
         const user = db.users.find((u) => u.email.toLowerCase() === body.email?.toLowerCase());
         if (!user || user.password !== body.password) return error(401, 'Invalid email or password.');
+        if (!user.active) return error(403, 'This account is deactivated. Ask your administrator.');
+        user.lastActiveAt = new Date().toISOString();
         return HttpResponse.json({ token: `mock-token-${user.id}`, user: publicUser(user) });
       },
       { auth: false },
@@ -137,6 +163,86 @@ export const handlers = [
   http.get(
     `${API}/analytics/summary`,
     endpoint(() => HttpResponse.json(buildSummary(db, new Date()))),
+  ),
+
+  // ---- Administration. Search and paging run on the server, so the list scales to thousands of users. ----
+  http.get(
+    `${API}/admin/users`,
+    adminEndpoint(({ request }) => {
+      const url = new URL(request.url);
+      const query = (url.searchParams.get('query') ?? '').trim().toLowerCase();
+      const role = url.searchParams.get('role') ?? '';
+      const pageSize = Math.min(100, positiveInt(url.searchParams.get('pageSize'), 8));
+      const page = positiveInt(url.searchParams.get('page'), 1);
+      const matches = db.users
+        .filter((u) => role === '' || role === 'all' || u.role === role)
+        .filter((u) => query === '' || u.name.toLowerCase().includes(query) || u.email.toLowerCase().includes(query))
+        .sort((a, b) => a.name.localeCompare(b.name));
+      const items = matches.slice((page - 1) * pageSize, page * pageSize).map(publicUser);
+      return HttpResponse.json({ items, total: matches.length, page, pageSize });
+    }),
+  ),
+  http.post(
+    `${API}/admin/users`,
+    adminEndpoint(async ({ request }) => {
+      const body = await request.json();
+      const name = body.name?.trim() ?? '';
+      const email = body.email?.trim().toLowerCase() ?? '';
+      if (name.length < 2) return error(422, 'Name must be at least 2 characters.');
+      if (!EMAIL.test(email)) return error(422, 'Enter a valid email address.');
+      if (!ROLES.includes(body.role)) return error(422, 'Unknown role.');
+      if (db.users.some((u) => u.email.toLowerCase() === email)) return error(409, 'A user with this email already exists.');
+      const user = {
+        id: `u-${db.nextId++}`,
+        name,
+        email,
+        password: DEMO_PASSWORD,
+        jobTitle: JOB_TITLES[body.role],
+        role: body.role,
+        active: true,
+        lastActiveAt: null,
+      };
+      db.users.push(user);
+      return HttpResponse.json(publicUser(user), { status: 201 });
+    }),
+  ),
+  http.patch(
+    `${API}/admin/users/:id`,
+    adminEndpoint(async ({ request, params, user: me }) => {
+      const target = db.users.find((u) => u.id === params.id);
+      if (!target) return error(404, 'User not found.');
+      const body = await request.json();
+      if (body.role !== undefined && !ROLES.includes(body.role)) return error(422, 'Unknown role.');
+      if (body.active !== undefined && typeof body.active !== 'boolean') return error(422, 'Active must be true or false.');
+      const demotesSelf = body.role !== undefined && body.role !== 'admin';
+      if (target.id === me.id && (demotesSelf || body.active === false)) {
+        return error(409, 'You cannot remove your own administrator rights.');
+      }
+      if (body.role !== undefined) target.role = body.role;
+      if (body.active !== undefined) target.active = body.active;
+      // A class is led only by an active teacher: leaving that role frees the user's classes.
+      if (!isActiveTeacher(target)) {
+        db.classes.filter((c) => c.teacherId === target.id).forEach((c) => (c.teacherId = null));
+      }
+      return HttpResponse.json(publicUser(target));
+    }),
+  ),
+  http.get(
+    `${API}/admin/classes`,
+    adminEndpoint(() => HttpResponse.json({ classes: db.classes.map(classView), teachers: activeTeachers() })),
+  ),
+  http.patch(
+    `${API}/admin/classes/:id`,
+    adminEndpoint(async ({ request, params }) => {
+      const cls = db.classes.find((c) => c.id === params.id);
+      if (!cls) return error(404, 'Class not found.');
+      const { teacherId = null } = await request.json();
+      if (teacherId !== null && !isActiveTeacher(db.users.find((u) => u.id === teacherId))) {
+        return error(422, 'Only an active teacher can lead a class.');
+      }
+      cls.teacherId = teacherId;
+      return HttpResponse.json(classView(cls));
+    }),
   ),
 
   http.get(

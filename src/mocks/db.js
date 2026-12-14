@@ -80,11 +80,30 @@ const SUBJECTS = [
 
 const AUTHORS = ['Demo Teacher', 'Dana Ospanova', 'Arman Kenzhebek', 'Aliya Nurlanova'];
 const CLASSES = [
-  { id: 'c-7a', name: '7A', size: 30, shift: -0.35 },
-  { id: 'c-8a', name: '8A', size: 32, shift: -0.05 },
-  { id: 'c-8b', name: '8B', size: 29, shift: 0.15 },
-  { id: 'c-9a', name: '9A', size: 33, shift: 0.4 },
+  { id: 'c-7a', name: '7A', grade: 7, teacherId: 'u-3', size: 30, shift: -0.35 },
+  { id: 'c-8a', name: '8A', grade: 8, teacherId: 'u-1', size: 32, shift: -0.05 },
+  { id: 'c-8b', name: '8B', grade: 8, teacherId: 'u-4', size: 29, shift: 0.15 },
+  { id: 'c-9a', name: '9A', grade: 9, teacherId: null, size: 33, shift: 0.4 },
 ];
+
+/** Every account signs in with the same demo password. `lastSeen` is in minutes before `now`. */
+export const DEMO_PASSWORD = 'demo1234';
+const STAFF = [
+  ['u-2', 'School Admin', 'admin@emocat.dev', 'Deputy head for assessment', 'admin', 25],
+  ['u-3', 'Dana Ospanova', 'dana.ospanova@emocat.dev', 'Mathematics teacher', 'teacher', 95],
+  ['u-4', 'Arman Kenzhebek', 'arman.kenzhebek@emocat.dev', 'Physics teacher', 'teacher', 60 * 5],
+  ['u-5', 'Aliya Nurlanova', 'aliya.nurlanova@emocat.dev', 'Reading literacy teacher', 'teacher', 60 * 26],
+  ['u-6', 'Madina Seitova', 'madina.seitova@emocat.dev', 'School psychologist', 'psychologist', 45],
+  ['u-7', 'Yerlan Abenov', 'yerlan.abenov@emocat.dev', 'Chemistry teacher', 'teacher', 60 * 24 * 3],
+  ['u-8', 'Gulnara Tulegenova', 'gulnara.tulegenova@emocat.dev', 'Biology teacher', 'teacher', 60 * 7],
+  ['u-9', 'Timur Akhmetov', 'timur.akhmetov@emocat.dev', 'Computer science teacher', 'teacher', 60 * 50],
+  ['u-10', 'Saule Bekova', 'saule.bekova@emocat.dev', 'English teacher', 'teacher', 60 * 3],
+  ['u-11', 'Nurlan Iskakov', 'nurlan.iskakov@emocat.dev', 'Geography teacher', 'teacher', 60 * 24 * 64],
+  ['u-12', 'Zhanna Omarova', 'zhanna.omarova@emocat.dev', 'History teacher', 'teacher', 60 * 24 * 8],
+  ['u-13', 'Bauyrzhan Sadykov', 'bauyrzhan.sadykov@emocat.dev', 'Kazakh language teacher', 'teacher', 60 * 30],
+];
+/** The one deactivated account: a teacher who has left the school. */
+const INACTIVE = new Set(['u-11']);
 
 const sigmoid = (x) => 1 / (1 + Math.exp(-x));
 
@@ -170,11 +189,23 @@ export function createDb(now = new Date()) {
         password: 'demo1234',
         jobTitle: 'Mathematics teacher',
         role: 'teacher',
+        active: true,
+        lastActiveAt: minutesAgo(10),
       },
+      ...STAFF.map(([id, name, email, jobTitle, role, lastSeen]) => ({
+        id,
+        name,
+        email,
+        password: DEMO_PASSWORD,
+        jobTitle,
+        role,
+        active: !INACTIVE.has(id),
+        lastActiveAt: minutesAgo(lastSeen),
+      })),
     ],
     subjects: SUBJECTS.map(({ id, name, description, gradeBand, color }) => ({ id, name, description, gradeBand, color })),
     items,
-    classes: CLASSES.map(({ id, name }) => ({ id, name })),
+    classes: CLASSES.map(({ id, name, grade, teacherId }) => ({ id, name, grade, teacherId })),
     sessions,
     notifications: [
       {
