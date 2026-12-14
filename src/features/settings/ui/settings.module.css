@@ -1,0 +1,62 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 720px;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border);
+}
+.row:last-child {
+  border-bottom: none;
+}
+.rowText {
+  display: flex;
+  flex-direction: column;
+}
+.rowLabel {
+  font-weight: 600;
+}
+.rowHint {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.segment {
+  border: none;
+  background: var(--surface);
+  padding: 6px 14px;
+  cursor: pointer;
+}
+.segmentActive {
+  background: var(--primary);
+  color: var(--primary-contrast);
+}
+.control {
+  min-width: 160px;
+}
+.range {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 240px;
+}
+.range input {
+  flex: 1;
+}
+.value {
+  min-width: 64px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
