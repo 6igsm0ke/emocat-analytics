@@ -109,8 +109,10 @@ export const authSlice = createSlice({
     selectSessionStatus: (state) => state.session,
     selectLoginState: (state) => state.login,
     selectProfileUpdateState: (state) => state.profileUpdate,
+    selectIsAdmin: (state) => state.user?.role === 'admin',
   },
 });
 
 export const { sessionExpired, loginErrorCleared } = authSlice.actions;
-export const { selectCurrentUser, selectSessionStatus, selectLoginState, selectProfileUpdateState } = authSlice.selectors;
+export const { selectCurrentUser, selectSessionStatus, selectLoginState, selectProfileUpdateState, selectIsAdmin } =
+  authSlice.selectors;

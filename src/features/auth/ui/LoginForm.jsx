@@ -44,7 +44,9 @@ export function LoginForm({ onSubmit, isSubmitting, error }) {
         {isSubmitting ? 'Signing in…' : 'Sign in'}
       </Button>
       <p className={styles.hint}>
-        Demo account: <strong>teacher@emocat.dev</strong> / <strong>demo1234</strong>
+        Teacher: <strong>teacher@emocat.dev</strong> / <strong>demo1234</strong>
+        <br />
+        Admin: <strong>admin@emocat.dev</strong> / <strong>demo1234</strong>
       </p>
     </form>
   );

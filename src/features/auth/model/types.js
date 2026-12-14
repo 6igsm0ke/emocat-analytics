@@ -6,7 +6,7 @@
  * @property {string} name
  * @property {string} email
  * @property {string} jobTitle
- * @property {'teacher' | 'researcher' | 'admin'} role
+ * @property {'teacher' | 'psychologist' | 'admin'} role
  *
  * @typedef {object} LoginCredentials
  * @property {string} email
