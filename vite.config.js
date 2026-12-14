@@ -21,7 +21,8 @@ export default defineConfig({
   },
   test: {
     globals: true,
-    environment: 'jsdom',
+    // jsdom with Node's AbortSignal, see src/test/environment.js.
+    environment: './src/test/environment.js',
     setupFiles: ['./src/test/setup.js'],
     css: { modules: { classNameStrategy: 'non-scoped' } },
   },
