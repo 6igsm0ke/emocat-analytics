@@ -16,7 +16,7 @@ export function UserMenu() {
         <span className={styles.avatarSmall} aria-hidden="true">
           {initials(user.name)}
         </span>
-        {user.name}
+        <span className={styles.userName}>{user.name}</span>
       </Link>
       <Button variant="ghost" size="small" onClick={() => dispatch(logout())}>
         Sign out

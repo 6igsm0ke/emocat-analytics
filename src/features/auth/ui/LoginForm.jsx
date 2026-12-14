@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, TextField } from '@/shared/ui';
+import { Button, PasswordField, TextField } from '@/shared/ui';
 import styles from './auth.module.css';
 
 /** Presenter: renders the form and validates input. Knows nothing about Redux or HTTP. */
@@ -28,9 +28,8 @@ export function LoginForm({ onSubmit, isSubmitting, error }) {
         onChange={(e) => setEmail(e.target.value)}
         error={emailError}
       />
-      <TextField
+      <PasswordField
         label="Password"
-        type="password"
         autoComplete="current-password"
         value={password}
         onChange={(e) => setPassword(e.target.value)}
@@ -41,7 +40,7 @@ export function LoginForm({ onSubmit, isSubmitting, error }) {
           {error}
         </div>
       )}
-      <Button type="submit" disabled={isSubmitting}>
+      <Button type="submit" className={styles.submit} disabled={isSubmitting}>
         {isSubmitting ? 'Signing in…' : 'Sign in'}
       </Button>
       <p className={styles.hint}>

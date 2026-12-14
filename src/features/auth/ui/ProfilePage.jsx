@@ -16,19 +16,29 @@ export default function ProfilePage() {
 
   return (
     <>
-      <PageHeader title="Profile" subtitle="Your details as colleagues see them." />
+      <PageHeader eyebrow="Profile" title={user.name} subtitle="Your details as colleagues see them." />
       <div className={styles.profileGrid}>
-        <Card>
+        <div className={styles.identity}>
           <div className={styles.avatar} aria-hidden="true">
             {initials(user.name)}
           </div>
-          <h2 style={{ fontSize: 18 }}>{user.name}</h2>
-          <p className={styles.muted}>{user.jobTitle}</p>
-          <p className={styles.muted}>{user.email}</p>
-          <div style={{ marginTop: 12 }}>
-            <Badge tone="info">{user.role}</Badge>
-          </div>
-        </Card>
+          <dl className={styles.facts}>
+            <div>
+              <dt>Job title</dt>
+              <dd>{user.jobTitle}</dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd>{user.email}</dd>
+            </div>
+            <div>
+              <dt>Role</dt>
+              <dd>
+                <Badge tone="info">{user.role}</Badge>
+              </dd>
+            </div>
+          </dl>
+        </div>
         <Card title="Edit profile">
           <ProfileForm
             key={`${user.name}|${user.jobTitle}`}
