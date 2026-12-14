@@ -1,11 +1,13 @@
-import { Card } from '@/shared/ui';
+import { Card, ShareBar } from '@/shared/ui';
 import { percent, signed } from '../model/types';
 import styles from './dashboard.module.css';
+
+const WARN_SHARE = 0.25;
 
 /** Presenter: class-level aggregates only; no individual student's emotional data is shown. */
 export function ClassTable({ data }) {
   return (
-    <Card title="By class">
+    <Card title="By class" aside={`${data.length} classes`}>
       <table className={styles.table}>
         <thead>
           <tr>
@@ -16,16 +18,22 @@ export function ClassTable({ data }) {
           </tr>
         </thead>
         <tbody>
-          {data.map((row) => (
-            <tr key={row.classId}>
-              <th scope="row">{row.className}</th>
-              <td>{row.students}</td>
-              <td>{signed(row.meanTheta)}</td>
-              <td className={row.preTestAnxietyShare >= 0.25 ? styles.warnCell : undefined}>
-                {percent(row.preTestAnxietyShare)}
-              </td>
-            </tr>
-          ))}
+          {data.map((row) => {
+            const warn = row.preTestAnxietyShare >= WARN_SHARE;
+            return (
+              <tr key={row.classId}>
+                <th scope="row">{row.className}</th>
+                <td>{row.students}</td>
+                <td>{signed(row.meanTheta)}</td>
+                <td>
+                  <span className={styles.shareCell}>
+                    <ShareBar value={row.preTestAnxietyShare} color={warn ? 'var(--warning)' : undefined} />
+                    <span className={warn ? styles.warnCell : undefined}>{percent(row.preTestAnxietyShare)}</span>
+                  </span>
+                </td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
       <p className={styles.caption}>

@@ -1,8 +1,7 @@
-import { Card } from '@/shared/ui';
 import { percent, signed } from '../model/types';
 import styles from './dashboard.module.css';
 
-/** Presenter: headline numbers of the assessment programme. */
+/** Presenter: headline numbers of the assessment programme, in one ruled row. */
 export function KpiCards({ summary }) {
   const { totals } = summary;
   const items = [
@@ -19,16 +18,16 @@ export function KpiCards({ summary }) {
     { id: 'items', label: 'Active items', value: String(totals.activeItems), hint: 'available to the adaptive test' },
   ];
   return (
-    <div className={styles.kpis}>
+    <dl className={styles.kpis}>
       {items.map((item) => (
-        <Card key={item.id} className={styles.kpi}>
-          <div className={styles.kpiLabel}>{item.label}</div>
-          <div className={`${styles.kpiValue} ${item.warn ? styles.kpiWarn : ''}`} data-testid={`kpi-${item.id}`}>
+        <div key={item.id} className={styles.kpi}>
+          <dt className={styles.kpiLabel}>{item.label}</dt>
+          <dd className={`${styles.kpiValue} ${item.warn ? styles.kpiWarn : ''}`} data-testid={`kpi-${item.id}`}>
             {item.value}
-          </div>
-          <div className={styles.kpiHint}>{item.hint}</div>
-        </Card>
+          </dd>
+          <dd className={styles.kpiHint}>{item.hint}</dd>
+        </div>
       ))}
-    </div>
+    </dl>
   );
 }

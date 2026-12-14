@@ -36,16 +36,17 @@ export default function DashboardPage() {
   return (
     <>
       <PageHeader
+        eyebrow="Assessment analytics"
         title="Dashboard"
         subtitle="Adaptive assessment results and students’ emotional state across classes."
         actions={
-          <div className={styles.headerActions}>
+          <>
             {request.status === 'loading' && summary && <Badge tone="info">Refreshing…</Badge>}
-            {summary && <span>Updated {formatRelativeTime(summary.generatedAt, clock.now())}</span>}
+            {summary && <span className={styles.updated}>Updated {formatRelativeTime(summary.generatedAt, clock.now())}</span>}
             <Button variant="secondary" size="small" onClick={load} disabled={request.status === 'loading'}>
               Refresh
             </Button>
-          </div>
+          </>
         }
       />
       <AsyncView
@@ -66,6 +67,7 @@ export default function DashboardPage() {
             </div>
             {summary.synthetic && (
               <p className={styles.demoNote}>
+                <span className={styles.demoDot} aria-hidden="true" />
                 Demo mode: these figures come from generated (synthetic) data, not from real students.
               </p>
             )}
