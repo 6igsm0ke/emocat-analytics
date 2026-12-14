@@ -1,0 +1,96 @@
+.loginScreen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: var(--space-5);
+}
+.loginCard {
+  width: min(400px, 100%);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: var(--space-2);
+}
+.brandMark {
+  width: 28px;
+  height: 28px;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.hint {
+  font-size: 13px;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+}
+.formError {
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  font-size: 14px;
+}
+.formSuccess {
+  color: var(--success);
+  font-size: 14px;
+}
+.profileGrid {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(280px, 520px);
+  gap: var(--space-5);
+  align-items: start;
+}
+@media (max-width: 760px) {
+  .profileGrid {
+    grid-template-columns: 1fr;
+  }
+}
+.avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: var(--space-3);
+}
+.muted {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.userMenu {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.userChip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 14px;
+}
+.avatarSmall {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+}
