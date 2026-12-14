@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="810" viewBox="0 0 1400 810" font-family="Inter, Segoe UI, Roboto, Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a93ad"/></marker></defs>
+<rect width="1400" height="810" fill="#ffffff"/>
+<text x="40" y="40" font-size="20" font-weight="700" fill="#1c2130" text-anchor="start">EmoCAT frontend architecture: dependencies only point down</text>
+<rect x="40" y="64" width="1320" height="150" rx="12" fill="#f5f6fa" stroke="#dfe3ec" stroke-width="1.3"/>
+<text x="58" y="90" font-size="15" font-weight="700" fill="#1c2130" text-anchor="start">app/</text>
+<text x="108" y="90" font-size="13" font-weight="400" fill="#5f6880" text-anchor="start">composition root: wires features together, owns no domain logic</text>
+<rect x="60" y="108" width="236" height="88" rx="8" fill="#ffffff" stroke="#c5cbe0" stroke-width="1.3"/>
+<text x="178.0" y="134" font-size="15" font-weight="600" fill="#1c2130" text-anchor="middle">main.jsx</text>
+<text x="178.0" y="156" font-size="13" font-weight="400" fill="#5f6880" text-anchor="middle">starts mock API,</text>
+<text x="178.0" y="174" font-size="13" font-weight="400" fill="#5f6880" text-anchor="middle">renders &lt;App/&gt;</text>
+<rect x="316" y="108" width="236" height="88" rx="8" fill="#ffffff" stroke="#c5cbe0" stroke-width="1.3"/>
+<text x="434.0" y="134" font-size="15" font-weight="600" fill="#1c2130" text-anchor="middle">createApp()</text>
+<text x="434.0" y="156" font-size="13" font-weight="400" fill="#5f6880" text-anchor="middle">builds services, then</text>
+<text x="434.0" y="174" font-size="13" font-weight="400" fill="#5f6880" text-anchor="middle">the store (DI root)</text>
+<rect x="572" y="108" width="236" height="88" rx="8" fill="#ffffff" stroke="#c5cbe0" stroke-width="1.3"/>
+<text x="690.0" y="134" font-size="15" font-weight="600" fill="#1c2130" text-anchor="middle">router.jsx</text>
+<text x="690.0" y="156" font-size="13" font-weight="400" fill="#5f6880" text-anchor="middle">one lazy-loaded</text>
+<text x="690.0" y="174" font-size="13" font-weight="400" fill="#5f6880" text-anchor="middle">route per feature</text>
+<rect x="828" y="108" width="236" height="88" rx="8" fill="#ffffff" stroke="#c5cbe0" stroke-width="1.3"/>
+<text x="946.0" y="134" font-size="15" font-weight="600" fill="#1c2130" text-anchor="middle">AppLayout</text>
+<text x="946.0" y="156" font-size="13" font-weight="400" fill="#5f6880" text-anchor="middle">shell: navigation,</text>
+<text x="946.0" y="174" font-size="13" font-weight="400" fill="#5f6880" text-anchor="middle">bell, user menu</text>
+<rect x="1084" y="108" width="236" height="88" rx="8" fill="#eef2ff" stroke="#4c6ef5" stroke-width="2"/>
+<text x="1202.0" y="134" font-size="15" font-weight="600" fill="#1c2130" text-anchor="middle">listeners.js</text>
+<text x="1202.0" y="156" font-size="13" font-weight="400" fill="#5f6880" text-anchor="middle">cross-feature rules</text>
+<text x="1202.0" y="174" font-size="13" font-weight="400" fill="#5f6880" text-anchor="middle">(listener middleware)</text>
+<line x1="700" y1="214" x2="700" y2="262" stroke="#8a93ad" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="712" y="244" font-size="13" font-weight="500" fill="#5f6880" text-anchor="start">imports each feature through its index.js only</text>
+<rect x="40" y="266" width="1320" height="214" rx="12" fill="#f5f6fa" stroke="#dfe3ec" stroke-width="1.3"/>
+<text x="58" y="292" font-size="15" font-weight="700" fill="#1c2130" text-anchor="start">features/</text>
+<text x="153" y="292" font-size="13" font-weight="400" fill="#5f6880" text-anchor="start">independent vertical slices: never import each other</text>
+<rect x="60" y="310" width="236" height="150" rx="8" fill="#ffffff" stroke="#c5cbe0" stroke-width="1.3"/>
+<text x="178.0" y="336" font-size="15" font-weight="600" fill="#1c2130" text-anchor="middle">auth</text>
+<text x="178.0" y="358" font-size="13" font-weight="400" fill="#5f6880" text-anchor="middle">login, session restore,</text>
+<text x="178.0" y="376" font-size="13" font-weight="400" fill="#5f6880" text-anchor="middle">profile, route guard</text>
+<rect x="82.0" y="394" width="60" height="24" rx="5" fill="#f0f2f7" stroke="#dfe3ec"/>
+<text x="112.0" y="411" font-size="12" font-weight="500" fill="#5f6880" text-anchor="middle">api/</text>
+<rect x="148.0" y="394" width="60" height="24" rx="5" fill="#f0f2f7" stroke="#dfe3ec"/>
+<text x="178.0" y="411" font-size="12" font-weight="500" fill="#5f6880" text-anchor="middle">model/</text>
+<rect x="214.0" y="394" width="60" height="24" rx="5" fill="#f0f2f7" stroke="#dfe3ec"/>
+<text x="244.0" y="411" font-size="12" font-weight="500" fill="#5f6880" text-anchor="middle">ui/</text>
+<text x="178" y="444" font-size="12" font-weight="500" fill="#4c6ef5" text-anchor="middle">index.js = public API</text>
+<rect x="316" y="310" width="236" height="150" rx="8" fill="#ffffff" stroke="#c5cbe0" stroke-width="1.3"/>
+<text x="434.0" y="336" font-size="15" font-weight="600" fill="#1c2130" text-anchor="middle">item-bank</text>
+<text x="434.0" y="358" font-size="13" font-weight="400" fill="#5f6880" text-anchor="middle">subjects, items, IRT</text>
+<text x="434.0" y="376" font-size="13" font-weight="400" fill="#5f6880" text-anchor="middle">parameters and curves</text>
+<rect x="338.0" y="394" width="60" height="24" rx="5" fill="#f0f2f7" stroke="#dfe3ec"/>
+<text x="368.0" y="411" font-size="12" font-weight="500" fill="#5f6880" text-anchor="middle">api/</text>
+<rect x="404.0" y="394" width="60" height="24" rx="5" fill="#f0f2f7" stroke="#dfe3ec"/>
+<text x="434.0" y="411" font-size="12" font-weight="500" fill="#5f6880" text-anchor="middle">model/</text>
+<rect x="470.0" y="394" width="60" height="24" rx="5" fill="#f0f2f7" stroke="#dfe3ec"/>
+<text x="500.0" y="411" font-size="12" font-weight="500" fill="#5f6880" text-anchor="middle">ui/</text>
+<text x="434" y="444" font-size="12" font-weight="500" fill="#4c6ef5" text-anchor="middle">index.js = public API</text>
+<rect x="572" y="310" width="236" height="150" rx="8" fill="#ffffff" stroke="#c5cbe0" stroke-width="1.3"/>
+<text x="690.0" y="336" font-size="15" font-weight="600" fill="#1c2130" text-anchor="middle">dashboard</text>
+<text x="690.0" y="358" font-size="13" font-weight="400" fill="#5f6880" text-anchor="middle">ability, emotion and</text>
+<text x="690.0" y="376" font-size="13" font-weight="400" fill="#5f6880" text-anchor="middle">class analytics</text>
+<rect x="594.0" y="394" width="60" height="24" rx="5" fill="#f0f2f7" stroke="#dfe3ec"/>
+<text x="624.0" y="411" font-size="12" font-weight="500" fill="#5f6880" text-anchor="middle">api/</text>
+<rect x="660.0" y="394" width="60" height="24" rx="5" fill="#f0f2f7" stroke="#dfe3ec"/>
+<text x="690.0" y="411" font-size="12" font-weight="500" fill="#5f6880" text-anchor="middle">model/</text>
+<rect x="726.0" y="394" width="60" height="24" rx="5" fill="#f0f2f7" stroke="#dfe3ec"/>
+<text x="756.0" y="411" font-size="12" font-weight="500" fill="#5f6880" text-anchor="middle">ui/</text>
+<text x="690" y="444" font-size="12" font-weight="500" fill="#4c6ef5" text-anchor="middle">index.js = public API</text>
+<rect x="828" y="310" width="236" height="150" rx="8" fill="#ffffff" stroke="#c5cbe0" stroke-width="1.3"/>
+<text x="946.0" y="336" font-size="15" font-weight="600" fill="#1c2130" text-anchor="middle">notifications</text>
+<text x="946.0" y="358" font-size="13" font-weight="400" fill="#5f6880" text-anchor="middle">bell with live count,</text>
+<text x="946.0" y="376" font-size="13" font-weight="400" fill="#5f6880" text-anchor="middle">inbox, polling</text>
+<rect x="850.0" y="394" width="60" height="24" rx="5" fill="#f0f2f7" stroke="#dfe3ec"/>
+<text x="880.0" y="411" font-size="12" font-weight="500" fill="#5f6880" text-anchor="middle">api/</text>
+<rect x="916.0" y="394" width="60" height="24" rx="5" fill="#f0f2f7" stroke="#dfe3ec"/>
+<text x="946.0" y="411" font-size="12" font-weight="500" fill="#5f6880" text-anchor="middle">model/</text>
+<rect x="982.0" y="394" width="60" height="24" rx="5" fill="#f0f2f7" stroke="#dfe3ec"/>
+<text x="1012.0" y="411" font-size="12" font-weight="500" fill="#5f6880" text-anchor="middle">ui/</text>
+<text x="946" y="444" font-size="12" font-weight="500" fill="#4c6ef5" text-anchor="middle">index.js = public API</text>
+<rect x="1084" y="310" width="236" height="150" rx="8" fill="#ffffff" stroke="#c5cbe0" stroke-width="1.3"/>
+<text x="1202.0" y="336" font-size="15" font-weight="600" fill="#1c2130" text-anchor="middle">settings</text>
+<text x="1202.0" y="358" font-size="13" font-weight="400" fill="#5f6880" text-anchor="middle">theme, notification</text>
+<text x="1202.0" y="376" font-size="13" font-weight="400" fill="#5f6880" text-anchor="middle">preferences, demo knobs</text>
+<rect x="1139.0" y="394" width="60" height="24" rx="5" fill="#f0f2f7" stroke="#dfe3ec"/>
+<text x="1169.0" y="411" font-size="12" font-weight="500" fill="#5f6880" text-anchor="middle">model/</text>
+<rect x="1205.0" y="394" width="60" height="24" rx="5" fill="#f0f2f7" stroke="#dfe3ec"/>
+<text x="1235.0" y="411" font-size="12" font-weight="500" fill="#5f6880" text-anchor="middle">ui/</text>
+<text x="1202" y="444" font-size="12" font-weight="500" fill="#4c6ef5" text-anchor="middle">index.js = public API</text>
+<line x1="700" y1="480" x2="700" y2="528" stroke="#8a93ad" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="712" y="510" font-size="13" font-weight="500" fill="#5f6880" text-anchor="start">imports</text>
+<rect x="40" y="532" width="1320" height="150" rx="12" fill="#f5f6fa" stroke="#dfe3ec" stroke-width="1.3"/>
+<text x="58" y="558" font-size="15" font-weight="700" fill="#1c2130" text-anchor="start">shared/</text>
+<text x="135" y="558" font-size="13" font-weight="400" fill="#5f6880" text-anchor="start">reusable building blocks, no business logic</text>
+<rect x="60" y="576" width="280" height="88" rx="8" fill="#ffffff" stroke="#c5cbe0" stroke-width="1.3"/>
+<text x="200.0" y="602" font-size="15" font-weight="600" fill="#1c2130" text-anchor="middle">api</text>
+<text x="200.0" y="624" font-size="13" font-weight="400" fill="#5f6880" text-anchor="middle">HttpClient, ApiError,</text>
+<text x="200.0" y="642" font-size="13" font-weight="400" fill="#5f6880" text-anchor="middle">TokenStorage</text>
+<rect x="380" y="576" width="280" height="88" rx="8" fill="#ffffff" stroke="#c5cbe0" stroke-width="1.3"/>
+<text x="520.0" y="602" font-size="15" font-weight="600" fill="#1c2130" text-anchor="middle">lib</text>
+<text x="520.0" y="624" font-size="13" font-weight="400" fill="#5f6880" text-anchor="middle">AsyncState, typed dispatch,</text>
+<text x="520.0" y="642" font-size="13" font-weight="400" fill="#5f6880" text-anchor="middle">DI context (Clock, Logger)</text>
+<rect x="700" y="576" width="280" height="88" rx="8" fill="#ffffff" stroke="#c5cbe0" stroke-width="1.3"/>
+<text x="840.0" y="602" font-size="15" font-weight="600" fill="#1c2130" text-anchor="middle">ui</text>
+<text x="840.0" y="624" font-size="13" font-weight="400" fill="#5f6880" text-anchor="middle">AsyncView, Card, Button,</text>
+<text x="840.0" y="642" font-size="13" font-weight="400" fill="#5f6880" text-anchor="middle">Badge, form fields</text>
+<rect x="1020" y="576" width="280" height="88" rx="8" fill="#ffffff" stroke="#c5cbe0" stroke-width="1.3"/>
+<text x="1160.0" y="602" font-size="15" font-weight="600" fill="#1c2130" text-anchor="middle">hooks</text>
+<text x="1160.0" y="624" font-size="13" font-weight="400" fill="#5f6880" text-anchor="middle">useDebouncedValue,</text>
+<text x="1160.0" y="642" font-size="13" font-weight="400" fill="#5f6880" text-anchor="middle">useInterval, useOnClickOutside</text>
+<path d="M80 724 V780 A120 12 0 0 0 320 780 V724" fill="#fff4e0" stroke="#c77700" stroke-width="1.3"/>
+<ellipse cx="200" cy="724" rx="120" ry="12" fill="#fff4e0" stroke="#c77700" stroke-width="1.3"/>
+<text x="200" y="756" font-size="14" font-weight="600" fill="#1c2130" text-anchor="middle">REST API (VITE_API_URL)</text>
+<text x="200" y="774" font-size="12" font-weight="400" fill="#5f6880" text-anchor="middle">or MSW mock in the browser</text>
+<line x1="200" y1="664" x2="200" y2="708" stroke="#8a93ad" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="212" y="692" font-size="13" font-weight="500" fill="#5f6880" text-anchor="start">fetch /api/*</text>
+<text x="1360" y="760" font-size="13" font-weight="400" fill="#5f6880" text-anchor="end">Cross-feature effects (item change → dashboard stale, notification) run through listeners.js,</text>
+<text x="1360" y="778" font-size="13" font-weight="400" fill="#5f6880" text-anchor="end">so no feature knows another exists. ESLint rules and an architecture test enforce these arrows.</text>
+</svg>

@@ -1,0 +1,21 @@
+sequenceDiagram
+  autonumber
+  participant P as ItemCard (presenter)
+  participant C as ItemBoardContainer
+  participant S as Redux store
+  participant A as itemBankApi (injected)
+  participant L as listeners.js
+  P->>C: onMove(itemId, "active")
+  C->>S: dispatch(updateItemStatus)
+  S->>S: pending: move card now, remember old status
+  S->>A: extra.itemBankApi.updateItemStatus()
+  alt server accepts
+    A-->>S: 200 item
+    S->>S: fulfilled: keep server version
+    S-->>L: updateItemStatus.fulfilled
+    L->>S: analyticsInvalidated() (dashboard)
+    L->>S: notificationPushed() (notifications)
+  else server rejects (e.g. too few responses)
+    A-->>S: 422 message
+    S->>S: rejected: restore old status, show error
+  end

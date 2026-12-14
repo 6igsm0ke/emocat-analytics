@@ -1,0 +1,125 @@
+# EmoCAT Analytics — modular frontend architecture
+
+EmoCAT Analytics is a single-page application for teachers and researchers who run **emotion-aware computerized adaptive tests (CAT)** for school students. It manages the test item bank with its **Item Response Theory (3PL)** parameters, and shows assessment analytics: ability estimates θ, test length, and students' emotional state before and after the test.
+
+The project is Assignment 1, *Design and implementation of a modular frontend application architecture*. Its domain comes from the master's thesis "An emotion-aware adaptive assessment model based on IRT and AI for school students". All data in the demo is **synthetic** and is served by a mock API in the browser.
+
+![Architecture](docs/architecture.png)
+
+Sequence of an optimistic item move: [docs/move-item-sequence.png](docs/move-item-sequence.png).
+
+## Screenshots
+
+| Dashboard | Item bank with IRT curves |
+| --- | --- |
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Item bank](docs/screenshots/item-bank-curves.png) |
+| **Optimistic update rolled back by the server** | **Notification raised by another feature** |
+| ![Rollback](docs/screenshots/optimistic-rollback.png) | ![Notifications](docs/screenshots/notifications-bell.png) |
+| **Dark theme** | **Error state with retry** |
+| ![Dark dashboard](docs/screenshots/dashboard-dark.png) | ![Error state](docs/screenshots/error-state.png) |
+
+## Features
+
+| Feature | What it does | Shows |
+| --- | --- | --- |
+| `auth` | Sign in, session restore, protected routes, profile editing | Container/Presenter, route guard, token storage via DI |
+| `item-bank` | Subjects and items on a lifecycle board (Draft → Pilot → Active → Retired), filters, new drafts, IRT curves P(θ) and I(θ) | Optimistic updates with rollback, memoised selectors, request cancellation |
+| `dashboard` | KPIs, distribution of θ, emotional state before and after the test, class table, weekly sessions | Data visualisation (Recharts), stale-while-revalidate refresh |
+| `notifications` | Bell with unread count in the header, dropdown, inbox page, polling | A component that reacts to other features without importing them |
+| `settings` | Theme, notification preferences, mock API latency and failure rate | Persisted preferences, demo controls for loading and error states |
+
+## Quick start
+
+Requirements: Node.js 20 or newer, npm 10 or newer.
+
+```bash
+npm install
+npm run dev          # http://localhost:5173
+```
+
+Sign in with **teacher@emocat.dev / demo1234**.
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Development server with the mock API (MSW) |
+| `npm run build` | Production build to `dist/` |
+| `npm run preview` | Serve the production build (still uses the mock API) |
+| `npm test` | Run all unit, integration and architecture tests (Vitest) |
+| `npm run lint` | ESLint, including the architectural import rules |
+| `npm run format` | Prettier |
+
+### Using a real backend
+
+Copy `.env.example` to `.env.local` and set `VITE_API_URL=https://your-api`. When the variable is set, the mock API is not started and all requests go to `${VITE_API_URL}/api/*`. The endpoint list is in [`src/mocks/handlers.js`](src/mocks/handlers.js).
+
+### Demo tips
+
+- **Loading states:** Settings → Mock API → Response delay (for example 2000 ms).
+- **Error states:** Settings → Mock API → Failure rate 100%, then open any page and press *Try again* after lowering it. The failure rate is never restored after a reload, so the app always starts from a working API.
+- **Optimistic update with rollback:** in *Item bank → Mathematics*, move "Probability of a sum of 7 with two dice" (140 responses) to *Active*. The card moves at once, the server rejects it (an item needs at least 200 pilot responses), and the card returns to *Pilot* with an explanation.
+- **Cross-feature communication:** move "Slope of the line through (1, 2) and (4, 11)" (230 responses) to *Active*. The bell count rises and the dashboard reloads its numbers on the next visit, although neither feature imports the item bank.
+
+## Project structure
+
+```
+src/
+├── main.jsx                 Entry: starts the mock API, builds the app, renders it
+├── app/                     Composition root: the only place that knows all features
+│   ├── createApp.js         Builds the services (DI container), then the store
+│   ├── services.js          AppServices = every feature's *Deps typedef combined (JSDoc)
+│   ├── store.js             combineSlices(...), listener middleware, reset on sign-out
+│   ├── listeners.js         Cross-feature rules: "when A does X, B does Y"
+│   ├── router.jsx           Routes; each feature page is lazy-loaded into its own chunk
+│   ├── persistence.js       Settings ↔ localStorage
+│   ├── App.jsx              Providers: Redux store + shared services context
+│   └── layout/              App shell (navigation, header), theme sync, 404
+├── features/                Independent vertical slices
+│   └── <feature>/
+│       ├── api/             Data-access contract (JSDoc) + HTTP implementation
+│       ├── model/           Types, Redux slice, thunks, selectors, pure domain logic
+│       ├── ui/              Containers (connected) and presenters (props only)
+│       └── index.js         Public API — the only file other layers may import
+├── shared/                  No business logic, no knowledge of features
+│   ├── api/                 HttpClient, ApiError, TokenStorage
+│   ├── lib/                 AsyncState, typed dispatch, dates, DI context (Clock, Logger)
+│   ├── hooks/               useDebouncedValue, useInterval, useOnClickOutside, useDocumentTitle
+│   ├── ui/                  AsyncView, Button, Card, Badge, fields, page header, theme.css
+│   └── config/              Environment variables
+├── mocks/                   MSW handlers, synthetic seeded data (dev and tests only)
+└── test/                    Test setup, app render helper, integration and architecture tests
+```
+
+### Dependency rules
+
+1. `shared/` imports nothing from `features/`, `app/` or `mocks/`.
+2. A feature imports only `shared/` and its own folder, never another feature or `app/`.
+3. `app/` imports a feature only through its `index.js`.
+
+These rules are enforced twice: by ESLint (`no-restricted-imports` per folder, see `eslint.config.js`) and by `src/test/architecture.test.js`, which scans every import and fails the test run on a violation.
+
+## Key design decisions
+
+- **Feature-based structure** instead of folders by technical type (`components/`, `services/`). Everything about one capability lives together and can be developed, tested or removed on its own.
+- **Container/Presenter.** Containers (`*Page`, `*Container`, `NotificationBell`) talk to the store. Presenters (`ItemCard`, `KpiCards`, `LoginForm`, charts) receive props and render. Presenters can be reused and tested without Redux.
+- **Redux Toolkit for global state.** There is one slice per feature, registered with `combineSlices`. Every async operation has an explicit `idle → loading → succeeded | failed` status, and `AsyncView` renders those states the same way everywhere.
+- **Dependency injection without a framework.** Each feature declares the services it needs as a JSDoc typedef (`ItemBankDeps`, `AuthDeps`, …). `createApp()` builds concrete implementations and passes them to every thunk as the `extra` argument. Cross-cutting UI services (`Clock`, `Logger`) arrive through React Context. Tests swap in fakes without mocking modules.
+- **Cross-feature communication through the store.** `listeners.js` (RTK listener middleware) turns one feature's events into another feature's actions. The item bank does not know that the dashboard or notifications exist.
+- **Privacy by design.** The dashboard shows emotional data only as class-level aggregates.
+
+## Testing
+
+```
+Test Files  9 passed
+     Tests  30 passed
+```
+
+| Level | Files | Covers |
+| --- | --- | --- |
+| Unit | `irt.test.js`, `itemBankSlice.test.js`, `httpClient.test.js`, `persistence.test.js` | 3PL formulas, optimistic update and rollback, late responses, error mapping |
+| Store | `listeners.test.js` | Cross-feature rules with fully faked services (DI) |
+| Integration | `test/integration/*.test.jsx` | Real app and store against the MSW mock API: sign-in, dashboard loading/error/retry, item bank flows |
+| Architecture | `test/architecture.test.js` | Dependency rules between layers |
+
+## Tech stack
+
+React 19 with JavaScript (ES2022, JSX) and JSDoc contracts, Vite 7, Redux Toolkit 2, React Router 7, Recharts 3, MSW 2, Vitest 3 with Testing Library, ESLint 9, Prettier 3.
