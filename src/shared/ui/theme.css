@@ -52,6 +52,8 @@
   --chart-2: #b3c6d0;
   --chart-3: #d38a2c;
 
+  --cat-fur: #12485c;
+  --cat-fur-dark: #0b3442;
   --shadow-card: 0 10px 30px rgba(6, 44, 61, 0.06);
   --shadow-pop: 0 18px 40px rgba(6, 44, 61, 0.14);
   --auth-panel: linear-gradient(180deg, #def0f5 0%, #f3f9fb 55%, #fbf1e3 100%);
@@ -91,6 +93,8 @@
   --chart-2: #3f5a69;
   --chart-3: #e6a24a;
 
+  --cat-fur: #2e6f86;
+  --cat-fur-dark: #1f5468;
   --shadow-card: none;
   --shadow-pop: 0 18px 40px rgba(0, 0, 0, 0.45);
   --auth-panel: linear-gradient(180deg, #11323e 0%, #0f1f28 55%, #2a2216 100%);

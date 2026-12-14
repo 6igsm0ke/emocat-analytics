@@ -41,7 +41,7 @@ export default function NotificationsPage() {
       />
       <AsyncView status={request.status} error={request.error} onRetry={load} hasData={items.length > 0}>
         {items.length === 0 ? (
-          <EmptyState title="No notifications yet" />
+          <EmptyState title="No notifications yet" mascot="sleep" />
         ) : (
           <ul className={`${styles.list} ${styles.pageList}`}>
             {items.map((n) => (

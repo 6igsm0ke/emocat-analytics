@@ -43,7 +43,20 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  max-width: 340px;
+  max-width: 300px;
+}
+.panelCat {
+  position: absolute;
+  top: 26px;
+  right: 22px;
+}
+@media (max-width: 760px) {
+  .panelCat {
+    width: 84px;
+    height: auto;
+    top: 14px;
+    right: 10px;
+  }
 }
 .eyebrow {
   font-size: 13px;
@@ -333,4 +346,10 @@
 .identity .avatar {
   margin-left: 7px;
   margin-top: 7px;
+}
+
+/* ---- A page closed to the user's role ---- */
+.noAccess {
+  max-width: 520px;
+  margin: var(--space-6) auto 0;
 }

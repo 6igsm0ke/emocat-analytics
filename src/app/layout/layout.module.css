@@ -154,6 +154,11 @@
   padding: var(--space-7) 0;
   color: var(--muted);
 }
+.notFoundRow {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-4);
+}
 .notFoundCode {
   font-family: var(--font-display);
   font-weight: 900;

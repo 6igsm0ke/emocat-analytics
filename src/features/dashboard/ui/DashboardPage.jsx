@@ -38,6 +38,7 @@ export default function DashboardPage() {
       <PageHeader
         eyebrow="Assessment analytics"
         title="Dashboard"
+        mascot={{ pose: 'sit' }}
         subtitle="Adaptive assessment results and students’ emotional state across classes."
         actions={
           <>

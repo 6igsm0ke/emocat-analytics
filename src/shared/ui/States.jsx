@@ -1,4 +1,5 @@
 import { Button } from './Button';
+import { Cat } from './Cat';
 import styles from './ui.module.css';
 
 export function ErrorState({ message, onRetry }) {
@@ -20,9 +21,10 @@ export function ErrorState({ message, onRetry }) {
   );
 }
 
-export function EmptyState({ title, children }) {
+export function EmptyState({ title, mascot, children }) {
   return (
     <div className={styles.state}>
+      {mascot && <Cat pose={mascot} width={108} className={styles.stateCat} />}
       <span className={styles.stateTitle}>{title}</span>
       {children}
     </div>

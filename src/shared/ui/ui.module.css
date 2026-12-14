@@ -355,3 +355,64 @@ select.input {
   border-radius: 999px;
   background: var(--accent);
 }
+
+/* ---- The mascot ---- */
+.cat {
+  display: block;
+  flex: none;
+  overflow: visible;
+  pointer-events: none;
+}
+.bubble {
+  position: relative;
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 8px 20px rgba(6, 44, 61, 0.1);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.bubble::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  background: var(--surface);
+  transform: rotate(45deg);
+}
+.bubbleLeft::after {
+  left: -6px;
+  border-left: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.bubbleRight::after {
+  right: -6px;
+  border-right: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+}
+
+/* A cat sitting on the page head's hairline, her tail hanging over it. */
+.pageHeader {
+  position: relative;
+}
+.perch {
+  position: absolute;
+  right: 34%;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+@media (max-width: 1100px) {
+  .perch {
+    display: none;
+  }
+}
+.stateCat {
+  margin-bottom: var(--space-2);
+}

@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useDocumentTitle } from '@/shared/hooks';
 import { useAppDispatch } from '@/shared/lib';
-import { Logo } from '@/shared/ui';
+import { Cat, Logo } from '@/shared/ui';
 import { login, loginErrorCleared, selectLoginState, selectSessionStatus } from '../model/authSlice';
 import { LoginForm } from './LoginForm';
 import styles from './auth.module.css';
@@ -83,6 +83,7 @@ export default function LoginPage() {
       <div className={styles.authCard}>
         <aside className={styles.panel}>
           <span className={styles.glow} aria-hidden="true" />
+          <Cat pose="wave" width={116} className={styles.panelCat} />
           <div className={styles.panelText}>
             <span className={styles.eyebrow}>EmoCAT</span>
             <b className={styles.panelTitle}>Adaptive tests that notice how students feel</b>

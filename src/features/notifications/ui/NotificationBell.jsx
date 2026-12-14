@@ -54,7 +54,7 @@ export function NotificationBell({ pollIntervalMs }) {
             </Button>
           </div>
           {items.length === 0 ? (
-            <EmptyState title="You're all caught up" />
+            <EmptyState title="You're all caught up" mascot="sleep" />
           ) : (
             <ul className={styles.list}>
               {items.slice(0, 5).map((n) => (

@@ -2,6 +2,7 @@ export { AsyncView } from './AsyncView';
 export { Badge } from './Badge';
 export { Button } from './Button';
 export { Card } from './Card';
+export { Cat, CatBubble } from './Cat';
 export { axisProps, chartColors, gridProps, tooltipProps } from './chartTheme';
 export { Chevron, PasswordField, SelectField, TextField } from './Fields';
 export { Logo } from './Logo';
