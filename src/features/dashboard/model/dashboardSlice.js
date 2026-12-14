@@ -47,6 +47,9 @@ export const dashboardSlice = createSlice({
           return;
         }
         state.request = { status: 'failed', error: action.payload ?? 'Could not load analytics.' };
+        // The refresh was tried. Keeping `stale` would make the page reload at once, again and again,
+        // for as long as the API fails; the error's "Try again" button is the way to retry.
+        state.stale = false;
       });
   },
   selectors: {
