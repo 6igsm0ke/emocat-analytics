@@ -8,8 +8,8 @@ export const TEST_API = 'http://localhost/api';
 export const silentLogger = { info: () => {}, error: () => {} };
 
 /** Renders the real application (real store, real features) against the MSW mock API. */
-export function renderApp(path, { authenticated = true } = {}) {
-  const tokenStorage = createMemoryTokenStorage(authenticated ? 'mock-token-u-1' : null);
+export function renderApp(path, { authenticated = true, userId = 'u-1' } = {}) {
+  const tokenStorage = createMemoryTokenStorage(authenticated ? `mock-token-${userId}` : null);
   const { store, services } = createApp({ apiBaseUrl: TEST_API, tokenStorage, logger: silentLogger });
   store.dispatch(restoreSession());
   const router = createTestRouter(path);
