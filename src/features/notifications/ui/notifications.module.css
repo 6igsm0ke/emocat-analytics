@@ -1,3 +1,4 @@
+/* ---- The bell in the app bar ---- */
 .bellWrap {
   position: relative;
 }
@@ -5,12 +6,21 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   background: var(--surface);
+  color: var(--ink-2);
   cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.bell:hover,
+.bell[aria-expanded='true'] {
+  background: var(--sunken);
+  color: var(--ink);
 }
 .bell svg {
   width: 18px;
@@ -18,44 +28,49 @@
 }
 .count {
   position: absolute;
-  top: -4px;
-  right: -4px;
+  top: -3px;
+  right: -3px;
   min-width: 19px;
   height: 19px;
   padding: 0 5px;
   border-radius: 999px;
+  border: 2px solid var(--surface);
   background: var(--danger);
   color: #fff;
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 10px;
+  font-weight: 800;
   display: grid;
   place-items: center;
+  box-sizing: content-box;
 }
 .dropdown {
   position: absolute;
   right: 0;
-  top: 46px;
-  width: 340px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: 0 8px 28px rgba(20, 30, 60, 0.16);
-  z-index: 20;
+  top: 50px;
+  width: 380px;
+  max-width: calc(100vw - 32px);
   overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-pop);
+  z-index: 20;
 }
 .dropdownHeader {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: var(--space-3) var(--space-4);
-  border-bottom: 1px solid var(--border);
-  font-weight: 600;
+  padding: 12px 12px 12px 18px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 700;
 }
 .dropdownFooter {
-  padding: var(--space-2) var(--space-4);
-  border-top: 1px solid var(--border);
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
   font-size: 14px;
 }
+
+/* ---- A notification row ---- */
 .list {
   list-style: none;
   margin: 0;
@@ -63,42 +78,94 @@
 }
 .item {
   display: grid;
-  grid-template-columns: 10px 1fr auto;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  border-bottom: 1px solid var(--border);
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  gap: 14px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
 }
 .item:last-child {
   border-bottom: none;
 }
-.unread {
-  background: var(--primary-soft);
-}
 .kind {
-  width: 8px;
-  height: 8px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  margin-top: 7px;
+}
+.kind svg {
+  width: 18px;
+  height: 18px;
 }
 .info {
-  background: var(--primary);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 .success {
-  background: var(--success);
+  background: var(--success-soft);
+  color: var(--success);
 }
 .warning {
-  background: var(--warning);
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+.itemBody {
+  min-width: 0;
 }
 .itemTitle {
-  font-weight: 600;
-  font-size: 14px;
+  font-weight: 500;
+  font-size: 15px;
+}
+.unread .itemTitle {
+  font-weight: 700;
 }
 .itemMessage {
   font-size: 14px;
-  color: var(--text-muted);
+  color: var(--muted);
+}
+.markRead {
+  margin-top: 6px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.markRead:hover {
+  color: var(--accent-hover);
+}
+.itemSide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
 }
 .itemTime {
   font-size: 12px;
-  color: var(--text-muted);
+  color: var(--faint);
   white-space: nowrap;
+}
+.unreadDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---- The inbox page: rows lie on the page, as wide as reading allows ---- */
+.page {
+  max-width: 860px;
+}
+.pageList .item {
+  padding: 18px 0;
 }

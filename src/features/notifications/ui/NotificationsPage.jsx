@@ -2,7 +2,7 @@ import { useCallback, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { useDocumentTitle } from '@/shared/hooks';
 import { useAppDispatch, useClock } from '@/shared/lib';
-import { AsyncView, Button, Card, EmptyState, PageHeader } from '@/shared/ui';
+import { AsyncView, Button, EmptyState, PageHeader } from '@/shared/ui';
 import {
   fetchNotifications,
   markAllNotificationsRead,
@@ -28,34 +28,33 @@ export default function NotificationsPage() {
   }, [load]);
 
   return (
-    <>
+    <div className={styles.page}>
       <PageHeader
+        eyebrow="Inbox"
         title="Notifications"
-        subtitle={`${unread} unread`}
+        subtitle={unread === 0 ? 'Everything is read.' : `${unread} unread`}
         actions={
           <Button variant="secondary" disabled={unread === 0} onClick={() => dispatch(markAllNotificationsRead())}>
             Mark all as read
           </Button>
         }
       />
-      <Card>
-        <AsyncView status={request.status} error={request.error} onRetry={load} hasData={items.length > 0}>
-          {items.length === 0 ? (
-            <EmptyState title="No notifications yet" />
-          ) : (
-            <ul className={styles.list}>
-              {items.map((n) => (
-                <NotificationItem
-                  key={n.id}
-                  notification={n}
-                  now={clock.now()}
-                  onMarkRead={(id) => dispatch(markNotificationRead(id))}
-                />
-              ))}
-            </ul>
-          )}
-        </AsyncView>
-      </Card>
-    </>
+      <AsyncView status={request.status} error={request.error} onRetry={load} hasData={items.length > 0}>
+        {items.length === 0 ? (
+          <EmptyState title="No notifications yet" />
+        ) : (
+          <ul className={`${styles.list} ${styles.pageList}`}>
+            {items.map((n) => (
+              <NotificationItem
+                key={n.id}
+                notification={n}
+                now={clock.now()}
+                onMarkRead={(id) => dispatch(markNotificationRead(id))}
+              />
+            ))}
+          </ul>
+        )}
+      </AsyncView>
+    </div>
   );
 }
