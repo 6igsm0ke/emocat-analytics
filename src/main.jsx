@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { App, createApp, createAppRouter, loadSettings, saveSettings } from '@/app';
+import { App, createApp, createAppRouter, loadSettings, preloadPage, saveSettings } from '@/app';
 import { restoreSession } from '@/features/auth';
 import { createSessionTokenStorage } from '@/shared/api';
 import { env } from '@/shared/config/env';
@@ -27,13 +27,16 @@ async function startMockApi() {
 }
 
 async function bootstrap() {
+  const tokenStorage = createSessionTokenStorage();
+  preloadPage(window.location.pathname, { signedIn: tokenStorage.get() !== null });
+
   const settings = loadSettings();
   const setMockConfig = env.useMocks ? await startMockApi() : undefined;
   setMockConfig?.(settings.mockApi);
 
   const { store, services } = createApp({
     apiBaseUrl: env.apiBaseUrl,
-    tokenStorage: createSessionTokenStorage(),
+    tokenStorage,
     preloadedSettings: settings,
     persistSettings: saveSettings,
     onMockApiChange: setMockConfig,

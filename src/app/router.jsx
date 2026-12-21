@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { Suspense } from 'react';
 import { createBrowserRouter, createMemoryRouter, Navigate, Outlet } from 'react-router-dom';
 import { AdminPage } from '@/features/admin';
 import { LoginPage, ProfilePage, RequireAuth, RequireRole } from '@/features/auth';
@@ -8,18 +8,19 @@ import { NotificationsPage } from '@/features/notifications';
 import { ResponseLogPage } from '@/features/response-log';
 import { SettingsPage } from '@/features/settings';
 import { Spinner } from '@/shared/ui';
+import { lazyPage } from './lazyPage';
 import { AppLayout } from './layout/AppLayout';
 import { NotFound } from './layout/NotFound';
 
 // Every feature page is its own chunk, loaded on first visit.
-const Login = lazy(LoginPage);
-const Dashboard = lazy(DashboardPage);
-const ItemBank = lazy(ItemBankPage);
-const ResponseLog = lazy(ResponseLogPage);
-const Notifications = lazy(NotificationsPage);
-const Profile = lazy(ProfilePage);
-const Settings = lazy(SettingsPage);
-const Admin = lazy(AdminPage);
+const Login = lazyPage(LoginPage);
+const Dashboard = lazyPage(DashboardPage);
+const ItemBank = lazyPage(ItemBankPage);
+const ResponseLog = lazyPage(ResponseLogPage);
+const Notifications = lazyPage(NotificationsPage);
+const Profile = lazyPage(ProfilePage);
+const Settings = lazyPage(SettingsPage);
+const Admin = lazyPage(AdminPage);
 
 export const routes = [
   {
@@ -60,6 +61,26 @@ export const routes = [
     ],
   },
 ];
+
+/** The first segment of the address → its page. Admin is left out: a teacher must not download it. */
+const FIRST_PAGES = {
+  login: Login,
+  dashboard: Dashboard,
+  items: ItemBank,
+  responses: ResponseLog,
+  notifications: Notifications,
+  profile: Profile,
+  settings: Settings,
+};
+
+/**
+ * Starts downloading the first page's code before React renders. Without it a lazy page is a waterfall: the browser
+ * learns that it needs the page only after the core has been downloaded and run.
+ */
+export function preloadPage(pathname, { signedIn }) {
+  const page = signedIn ? FIRST_PAGES[pathname.split('/')[1] || 'dashboard'] : Login;
+  page?.preload();
+}
 
 export const createAppRouter = () => createBrowserRouter(routes);
 export const createTestRouter = (initialPath) => createMemoryRouter(routes, { initialEntries: [initialPath] });
