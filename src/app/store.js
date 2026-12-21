@@ -4,11 +4,20 @@ import { authSlice, logout, sessionExpired } from '@/features/auth';
 import { dashboardSlice } from '@/features/dashboard';
 import { notificationsSlice } from '@/features/notifications';
 import { itemBankSlice } from '@/features/item-bank';
+import { responseLogSlice } from '@/features/response-log';
 import { settingsSlice } from '@/features/settings';
 import { registerListeners } from './listeners';
 
 /** Each feature registers its own slice under its own key; the root knows nothing about their internals. */
-const rootReducer = combineSlices(authSlice, itemBankSlice, dashboardSlice, notificationsSlice, settingsSlice, adminSlice);
+const rootReducer = combineSlices(
+  authSlice,
+  itemBankSlice,
+  dashboardSlice,
+  notificationsSlice,
+  settingsSlice,
+  adminSlice,
+  responseLogSlice,
+);
 
 /** On sign-out, drop every user-specific slice but keep device settings. */
 const appReducer = (state, action) => {

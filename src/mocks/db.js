@@ -245,6 +245,46 @@ export function createDb(now = new Date()) {
   };
 }
 
+export const RESPONSE_COUNT = 5000;
+
+/**
+ * The response log: one row per answer. It has its own random stream, so the rest of the data does not change.
+ * The test is adaptive, so of three candidate items the one closest to the session's θ is given. Two items
+ * answer to a wrong key on purpose, so that the fit statistics have something to find.
+ */
+export function createResponses(db, count = RESPONSE_COUNT) {
+  const rng = random(20261221);
+  const items = db.items.filter((i) => i.status !== 'draft');
+  const subjectName = new Map(db.subjects.map((s) => [s.id, s.name]));
+  const className = new Map(db.classes.map((c) => [c.id, c.name]));
+  const broken = new Set([items[3].id, items[15].id]);
+  const pick = (list) => list[Math.floor(rng.next() * list.length)];
+
+  return Array.from({ length: count }, (_, i) => {
+    const sessionNo = Math.floor(rng.next() * db.sessions.length);
+    const { theta, classId, completedAt } = db.sessions[sessionNo];
+    const item = [pick(items), pick(items), pick(items)].reduce((best, next) =>
+      Math.abs(next.irt.b - theta) < Math.abs(best.irt.b - theta) ? next : best,
+    );
+    const { a, b, c } = item.irt;
+    const p = broken.has(item.id) ? 0.25 : c + (1 - c) * sigmoid(a * (theta - b));
+    return {
+      id: `r-${String(i + 1).padStart(5, '0')}`,
+      session: `S-${String(sessionNo + 1).padStart(4, '0')}`,
+      className: className.get(classId),
+      itemId: item.id,
+      stem: item.stem,
+      topic: item.topic,
+      subject: subjectName.get(item.subjectId),
+      irt: item.irt,
+      theta,
+      correct: rng.next() < p,
+      seconds: Math.max(4, Math.round(Math.exp(3.4 + rng.normal() * 0.5))),
+      answeredAt: new Date(Date.parse(completedAt) - Math.floor(rng.next() * 40) * 60_000).toISOString(),
+    };
+  });
+}
+
 /** Monday 00:00 UTC of the week containing `date`. */
 export function weekStart(date) {
   const d = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));

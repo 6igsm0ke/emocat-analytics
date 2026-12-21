@@ -1,6 +1,6 @@
 import { delay, http, HttpResponse } from 'msw';
 import { mockConfig } from './config';
-import { buildSummary, createDb, DEMO_PASSWORD } from './db';
+import { buildSummary, createDb, createResponses, DEMO_PASSWORD } from './db';
 
 let db = createDb();
 
@@ -158,6 +158,12 @@ export const handlers = [
       db.items = db.items.filter((i) => i.id !== params.itemId);
       return db.items.length === before ? error(404, 'Item not found.') : new HttpResponse(null, { status: 204 });
     }),
+  ),
+
+  http.get(
+    `${API}/responses`,
+    // Built on first use: the other pages do not pay for 5,000 rows.
+    endpoint(() => HttpResponse.json((db.responses ??= createResponses(db)))),
   ),
 
   http.get(

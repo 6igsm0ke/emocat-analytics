@@ -5,6 +5,7 @@ import { LoginPage, ProfilePage, RequireAuth, RequireRole } from '@/features/aut
 import { DashboardPage } from '@/features/dashboard';
 import { ItemBankPage } from '@/features/item-bank';
 import { NotificationsPage } from '@/features/notifications';
+import { ResponseLogPage } from '@/features/response-log';
 import { SettingsPage } from '@/features/settings';
 import { Spinner } from '@/shared/ui';
 import { AppLayout } from './layout/AppLayout';
@@ -14,6 +15,7 @@ import { NotFound } from './layout/NotFound';
 const Login = lazy(LoginPage);
 const Dashboard = lazy(DashboardPage);
 const ItemBank = lazy(ItemBankPage);
+const ResponseLog = lazy(ResponseLogPage);
 const Notifications = lazy(NotificationsPage);
 const Profile = lazy(ProfilePage);
 const Settings = lazy(SettingsPage);
@@ -39,6 +41,7 @@ export const routes = [
           { index: true, element: <Navigate to="/dashboard" replace /> },
           { path: 'dashboard', element: <Dashboard /> },
           { path: 'items/:subjectId?', element: <ItemBank /> },
+          { path: 'responses', element: <ResponseLog /> },
           { path: 'notifications', element: <Notifications /> },
           { path: 'profile', element: <Profile /> },
           { path: 'settings', element: <Settings /> },

@@ -4,7 +4,7 @@ import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 
-const featureNames = ['auth', 'item-bank', 'dashboard', 'notifications', 'settings', 'admin'];
+const featureNames = ['auth', 'item-bank', 'dashboard', 'notifications', 'settings', 'admin', 'response-log'];
 
 export default [
   { ignores: ['dist', 'public/mockServiceWorker.js', 'coverage'] },

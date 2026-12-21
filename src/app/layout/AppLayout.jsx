@@ -11,6 +11,7 @@ import styles from './layout.module.css';
 const NAV = [
   { to: '/dashboard', label: 'Dashboard' },
   { to: '/items', label: 'Item bank' },
+  { to: '/responses', label: 'Responses' },
   { to: '/notifications', label: 'Notifications' },
   { to: '/settings', label: 'Settings' },
   { to: '/admin', label: 'Admin', adminOnly: true },
