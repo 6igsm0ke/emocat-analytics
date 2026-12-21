@@ -6,10 +6,10 @@ import styles from './responseLog.module.css';
 const signed = (x) => `${x >= 0 ? '+' : '−'}${Math.abs(x).toFixed(2)}`;
 
 /** Presenter: one answer. Memoised: flagging one row must not re-render the others. */
-export const ResponseRow = memo(function ResponseRow({ response, flagged, onToggleFlag }) {
+export const ResponseRow = memo(function ResponseRow({ response, rowIndex, flagged, onToggleFlag }) {
   const { probability: p, residual: z } = response;
   return (
-    <div className={`${styles.row} ${flagged ? styles.flagged : ''}`} role="row">
+    <div className={`${styles.row} ${flagged ? styles.flagged : ''}`} role="row" aria-rowindex={rowIndex}>
       <span role="cell">
         <input
           type="checkbox"
