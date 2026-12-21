@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useDocumentTitle } from '@/shared/hooks';
 import { useAppDispatch } from '@/shared/lib';
@@ -18,7 +18,7 @@ export default function ResponseLogPage() {
   const request = useSelector(selectResponsesRequest);
   const [filters, setFilters] = useState({ search: '', subject: 'all', outcome: 'all' });
   const [sort, setSort] = useState({ column: 'answeredAt', direction: 'desc' });
-  const [flagged, setFlagged] = useState([]);
+  const [flagged, setFlagged] = useState(() => new Set());
   const [showFit, setShowFit] = useState(false);
 
   useEffect(() => {
@@ -34,9 +34,18 @@ export default function ResponseLogPage() {
   const summary = useMemo(() => summarise(visible), [visible]);
   const fit = useMemo(() => (showFit ? itemFit(visible) : null), [showFit, visible]);
 
-  const toggleFlag = (id) => setFlagged(flagged.includes(id) ? flagged.filter((x) => x !== id) : [...flagged, id]);
-  const changeSort = (column) =>
-    setSort({ column, direction: sort.column === column && sort.direction === 'asc' ? 'desc' : 'asc' });
+  // Stable callbacks: without them every render would hand the memoised children a new function and re-render them.
+  const toggleFlag = useCallback((id) => {
+    setFlagged((current) => {
+      const next = new Set(current);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
+  }, []);
+  const changeSort = useCallback((column) => {
+    setSort((current) => ({ column, direction: current.column === column && current.direction === 'asc' ? 'desc' : 'asc' }));
+  }, []);
+  const changeFilters = useCallback((patch) => setFilters((current) => ({ ...current, ...patch })), []);
 
   return (
     <>
@@ -57,9 +66,9 @@ export default function ResponseLogPage() {
         loadingLabel="Loading responses…"
         hasData={responses.length > 0}
       >
-        <LogSummary summary={summary} flagged={flagged.length} />
+        <LogSummary summary={summary} flagged={flagged.size} />
         {fit && <ItemFitPanel fit={fit} />}
-        <LogFilters filters={filters} subjects={subjects} onChange={(patch) => setFilters({ ...filters, ...patch })} />
+        <LogFilters filters={filters} subjects={subjects} onChange={changeFilters} />
         <ResponseTable responses={visible} sort={sort} flagged={flagged} onSort={changeSort} onToggleFlag={toggleFlag} />
       </AsyncView>
     </>

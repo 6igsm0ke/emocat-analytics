@@ -19,7 +19,13 @@ const answer = (id, over = {}) => ({
 const rows = toRows([
   answer(1, { seconds: 10 }),
   answer(2, { correct: false, theta: 3, seconds: 20, className: '8B' }),
-  answer(3, { itemId: 'i-2', stem: 'area of a triangle', topic: 'Geometry', subject: 'Science', answeredAt: '2026-12-05T10:00:00.000Z' }),
+  answer(3, {
+    itemId: 'i-2',
+    stem: 'area of a triangle',
+    topic: 'Geometry',
+    subject: 'Science',
+    answeredAt: '2026-12-05T10:00:00.000Z',
+  }),
 ]);
 const ids = (list) => list.map((r) => r.id);
 const ALL = { search: '', subject: 'all', outcome: 'all' };

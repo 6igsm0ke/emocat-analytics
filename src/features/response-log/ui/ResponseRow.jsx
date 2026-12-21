@@ -1,16 +1,22 @@
+import { memo } from 'react';
 import { Badge, ShareBar } from '@/shared/ui';
 import { MISFIT_Z } from '../model/types';
 import styles from './responseLog.module.css';
 
 const signed = (x) => `${x >= 0 ? '+' : '−'}${Math.abs(x).toFixed(2)}`;
 
-/** Presenter: one answer. */
-export function ResponseRow({ response, flagged, onToggleFlag }) {
+/** Presenter: one answer. Memoised: flagging one row must not re-render the others. */
+export const ResponseRow = memo(function ResponseRow({ response, flagged, onToggleFlag }) {
   const { probability: p, residual: z } = response;
   return (
     <div className={`${styles.row} ${flagged ? styles.flagged : ''}`} role="row">
       <span role="cell">
-        <input type="checkbox" aria-label={`Flag answer ${response.id}`} checked={flagged} onChange={onToggleFlag} />
+        <input
+          type="checkbox"
+          aria-label={`Flag answer ${response.id}`}
+          checked={flagged}
+          onChange={() => onToggleFlag(response.id)}
+        />
       </span>
       <span role="cell">{response.date}</span>
       <span role="cell">{response.session}</span>
@@ -39,4 +45,4 @@ export function ResponseRow({ response, flagged, onToggleFlag }) {
       </span>
     </div>
   );
-}
+});

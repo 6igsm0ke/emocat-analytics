@@ -1,8 +1,9 @@
+import { memo } from 'react';
 import { SelectField, TextField } from '@/shared/ui';
 import { OUTCOMES } from '../model/types';
 import styles from './responseLog.module.css';
 
-export function LogFilters({ filters, subjects, onChange }) {
+export const LogFilters = memo(function LogFilters({ filters, subjects, onChange }) {
   return (
     <div className={styles.toolbar}>
       <TextField
@@ -25,4 +26,4 @@ export function LogFilters({ filters, subjects, onChange }) {
       />
     </div>
   );
-}
+});

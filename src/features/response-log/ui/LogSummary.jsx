@@ -1,9 +1,10 @@
+import { memo } from 'react';
 import styles from './responseLog.module.css';
 
 const percent = (share) => `${(share * 100).toFixed(1)}%`;
 
 /** Presenter: headline numbers of the answers that pass the filters. */
-export function LogSummary({ summary, flagged }) {
+export const LogSummary = memo(function LogSummary({ summary, flagged }) {
   const items = [
     { id: 'total', label: 'Answers shown', value: summary.total.toLocaleString('en-GB') },
     { id: 'observed', label: 'Correct', value: percent(summary.observed) },
@@ -22,4 +23,4 @@ export function LogSummary({ summary, flagged }) {
       ))}
     </dl>
   );
-}
+});
