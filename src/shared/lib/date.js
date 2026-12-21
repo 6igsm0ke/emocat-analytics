@@ -4,13 +4,16 @@ export function toIsoDate(date) {
   return date.toISOString().slice(0, 10);
 }
 
+/** Creating a formatter is the expensive part of `toLocaleDateString`, so one per locale is kept. */
+const formatters = new Map();
+
 export function formatDate(iso, locale = 'en-GB') {
-  return new Date(`${iso.slice(0, 10)}T00:00:00Z`).toLocaleDateString(locale, {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
+  let formatter = formatters.get(locale);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+    formatters.set(locale, formatter);
+  }
+  return formatter.format(new Date(`${iso.slice(0, 10)}T00:00:00Z`));
 }
 
 /** Whole days from `now` until `iso` (negative when the date has passed). */

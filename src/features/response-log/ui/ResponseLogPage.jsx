@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useDocumentTitle } from '@/shared/hooks';
 import { useAppDispatch } from '@/shared/lib';
 import { AsyncView, Button, PageHeader } from '@/shared/ui';
 import { fetchResponses, selectResponses, selectResponsesRequest } from '../model/responseLogSlice';
-import { filterResponses, itemFit, sortResponses, summarise } from '../model/responseStats';
+import { filterRows, itemFit, sortRows, summarise, toRows } from '../model/responseStats';
 import { ItemFitPanel } from './ItemFitPanel';
 import { LogFilters } from './LogFilters';
 import { LogSummary } from './LogSummary';
@@ -26,10 +26,13 @@ export default function ResponseLogPage() {
     return () => pending.abort();
   }, [dispatch]);
 
-  const subjects = [...new Set(responses.map((r) => r.subject))].sort();
-  const visible = sortResponses(filterResponses(responses, filters), sort);
-  const summary = summarise(visible);
-  const fit = itemFit(visible);
+  // Each step depends only on what it reads. Sorting comes before filtering, so typing never sorts again.
+  const rows = useMemo(() => toRows(responses), [responses]);
+  const subjects = useMemo(() => [...new Set(responses.map((r) => r.subject))].sort(), [responses]);
+  const sorted = useMemo(() => sortRows(rows, sort), [rows, sort]);
+  const visible = useMemo(() => filterRows(sorted, filters), [sorted, filters]);
+  const summary = useMemo(() => summarise(visible), [visible]);
+  const fit = useMemo(() => (showFit ? itemFit(visible) : null), [showFit, visible]);
 
   const toggleFlag = (id) => setFlagged(flagged.includes(id) ? flagged.filter((x) => x !== id) : [...flagged, id]);
   const changeSort = (column) =>
@@ -55,7 +58,7 @@ export default function ResponseLogPage() {
         hasData={responses.length > 0}
       >
         <LogSummary summary={summary} flagged={flagged.length} />
-        {showFit && <ItemFitPanel fit={fit} />}
+        {fit && <ItemFitPanel fit={fit} />}
         <LogFilters filters={filters} subjects={subjects} onChange={(patch) => setFilters({ ...filters, ...patch })} />
         <ResponseTable responses={visible} sort={sort} flagged={flagged} onSort={changeSort} onToggleFlag={toggleFlag} />
       </AsyncView>

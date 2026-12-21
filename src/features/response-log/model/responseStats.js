@@ -1,3 +1,4 @@
+import { formatDate } from '@/shared/lib';
 import { MISFIT_Z } from './types';
 
 /** 3PL probability of a correct answer: P(θ) = c + (1 − c) / (1 + e^(−a(θ − b))). */
@@ -6,66 +7,93 @@ export function probability({ theta, irt }) {
 }
 
 /** Standardised residual z = (x − P) / √(P(1 − P)): how much the answer surprises the model. */
-export function residual(response) {
-  const p = probability(response);
+export function residual(response, p = probability(response)) {
   return ((response.correct ? 1 : 0) - p) / Math.sqrt(p * (1 - p));
 }
 
-function valueOf(response, column) {
-  if (column === 'b') return response.irt.b;
-  if (column === 'probability') return probability(response);
-  if (column === 'residual') return residual(response);
-  if (column === 'correct') return response.correct ? 1 : 0;
-  return response[column];
-}
-
-export function filterResponses(responses, { search, subject, outcome }) {
-  return responses.filter((r) => {
-    const text = `${r.stem} ${r.topic} ${r.session} ${r.className}`.toLowerCase();
-    if (!text.includes(search.trim().toLowerCase())) return false;
-    if (subject !== 'all' && r.subject !== subject) return false;
-    if (outcome === 'correct') return r.correct;
-    if (outcome === 'wrong') return !r.correct;
-    if (outcome === 'misfit') return Math.abs(residual(r)) > MISFIT_Z;
-    return true;
+/**
+ * Everything a row needs that depends on the answer alone. Worked out once per download instead of
+ * on every render, comparison and keystroke; the price is about five extra fields per row in memory.
+ */
+export function toRows(responses) {
+  return responses.map((response) => {
+    const p = probability(response);
+    return {
+      ...response,
+      b: response.irt.b,
+      probability: p,
+      residual: residual(response, p),
+      date: formatDate(response.answeredAt),
+      searchText: `${response.stem} ${response.topic} ${response.session} ${response.className}`.toLowerCase(),
+    };
   });
 }
 
-export function sortResponses(responses, { column, direction }) {
+const collator = new Intl.Collator('en');
+
+export function sortRows(rows, { column, direction }) {
   const sign = direction === 'asc' ? 1 : -1;
-  return [...responses].sort((x, y) => {
-    const a = valueOf(x, column);
-    const b = valueOf(y, column);
-    return sign * (typeof a === 'string' ? a.localeCompare(b) : a - b);
+  // ISO dates and session codes sort correctly as plain strings, which is far cheaper than a collator.
+  const compareText = column === 'stem' ? collator.compare : (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+  return [...rows].sort((x, y) => {
+    const a = x[column];
+    const b = y[column];
+    return sign * (typeof a === 'string' ? compareText(a, b) : a - b);
   });
 }
 
-export function summarise(responses) {
-  const n = responses.length;
-  const seconds = responses.map((r) => r.seconds).sort((a, b) => a - b);
-  return {
-    total: n,
-    observed: n === 0 ? 0 : responses.filter((r) => r.correct).length / n,
-    expected: n === 0 ? 0 : responses.reduce((sum, r) => sum + probability(r), 0) / n,
-    medianSeconds: n === 0 ? 0 : seconds[Math.floor(n / 2)],
-    misfits: responses.filter((r) => Math.abs(residual(r)) > MISFIT_Z).length,
-  };
+const OUTCOME_TESTS = {
+  all: () => true,
+  correct: (row) => row.correct,
+  wrong: (row) => !row.correct,
+  misfit: (row) => Math.abs(row.residual) > MISFIT_Z,
+};
+
+/** Keeps the order of `rows`, so a sorted list can be filtered without sorting it again. */
+export function filterRows(rows, { search, subject, outcome }) {
+  const needle = search.trim().toLowerCase();
+  const matches = OUTCOME_TESTS[outcome];
+  return rows.filter(
+    (row) => (subject === 'all' || row.subject === subject) && matches(row) && (needle === '' || row.searchText.includes(needle)),
+  );
 }
 
-/** Fit of every item: observed and expected share of correct answers, and outfit = mean z². */
-export function itemFit(responses) {
-  const ids = [...new Set(responses.map((r) => r.itemId))];
-  return ids
-    .map((itemId) => {
-      const own = responses.filter((r) => r.itemId === itemId);
-      return {
-        itemId,
-        stem: own[0].stem,
-        responses: own.length,
-        observed: own.filter((r) => r.correct).length / own.length,
-        expected: own.reduce((sum, r) => sum + probability(r), 0) / own.length,
-        outfit: own.reduce((sum, r) => sum + residual(r) ** 2, 0) / own.length,
-      };
-    })
+export function summarise(rows) {
+  const n = rows.length;
+  if (n === 0) return { total: 0, observed: 0, expected: 0, medianSeconds: 0, misfits: 0 };
+  const seconds = new Float64Array(n);
+  let correct = 0;
+  let expected = 0;
+  let misfits = 0;
+  rows.forEach((row, i) => {
+    seconds[i] = row.seconds;
+    expected += row.probability;
+    if (row.correct) correct += 1;
+    if (Math.abs(row.residual) > MISFIT_Z) misfits += 1;
+  });
+  seconds.sort();
+  return { total: n, observed: correct / n, expected: expected / n, medianSeconds: seconds[Math.floor(n / 2)], misfits };
+}
+
+/** Fit of every item in one pass: observed and expected share of correct answers, and outfit = mean z². */
+export function itemFit(rows) {
+  const totals = new Map();
+  for (const row of rows) {
+    let t = totals.get(row.itemId);
+    if (!t) totals.set(row.itemId, (t = { stem: row.stem, responses: 0, correct: 0, expected: 0, squares: 0 }));
+    t.responses += 1;
+    t.correct += row.correct ? 1 : 0;
+    t.expected += row.probability;
+    t.squares += row.residual ** 2;
+  }
+  return [...totals]
+    .map(([itemId, t]) => ({
+      itemId,
+      stem: t.stem,
+      responses: t.responses,
+      observed: t.correct / t.responses,
+      expected: t.expected / t.responses,
+      outfit: t.squares / t.responses,
+    }))
     .sort((x, y) => Math.abs(y.observed - y.expected) - Math.abs(x.observed - x.expected));
 }
