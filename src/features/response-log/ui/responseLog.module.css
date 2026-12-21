@@ -56,7 +56,10 @@
   border-bottom: 1px solid var(--line);
   font-size: 14px;
 }
+/* The head reserves the same scrollbar gutter as the body, so the columns line up. */
 .head {
+  overflow: hidden;
+  scrollbar-gutter: stable;
   background: var(--sunken);
   font-size: 12px;
   font-weight: 700;

@@ -51,6 +51,9 @@
   right: 22px;
 }
 @media (max-width: 760px) {
+  .panelText {
+    max-width: calc(100% - 72px);
+  }
   .panelCat {
     width: 84px;
     height: auto;
@@ -275,7 +278,9 @@
   font-family: var(--font-display);
   font-weight: 900;
   font-size: 34px;
-  box-shadow: 0 0 0 6px var(--surface), 0 0 0 7px var(--accent-line);
+  box-shadow:
+    0 0 0 6px var(--surface),
+    0 0 0 7px var(--accent-line);
 }
 .facts {
   margin: 0;

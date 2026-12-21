@@ -26,6 +26,8 @@ export default [
       'no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_', ignoreRestSiblings: true }],
     },
   },
+  // Measuring scripts run in Node and hand functions to the browser.
+  { files: ['perf/**/*.mjs'], languageOptions: { globals: { ...globals.browser, ...globals.node } } },
   // Tests use Vitest globals.
   { files: ['**/*.test.{js,jsx}', 'src/test/**'], languageOptions: { globals: { ...globals.vitest } } },
   // Route table and DI context modules intentionally export non-component values next to components.
