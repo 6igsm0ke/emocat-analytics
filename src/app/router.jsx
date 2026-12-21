@@ -1,4 +1,4 @@
-import { Suspense } from 'react';
+import { lazy, Suspense } from 'react';
 import { createBrowserRouter, createMemoryRouter, Navigate, Outlet } from 'react-router-dom';
 import { AdminPage } from '@/features/admin';
 import { LoginPage, ProfilePage, RequireAuth, RequireRole } from '@/features/auth';
@@ -11,15 +11,15 @@ import { Spinner } from '@/shared/ui';
 import { AppLayout } from './layout/AppLayout';
 import { NotFound } from './layout/NotFound';
 
-// Starting point of the performance work: every page is part of the first download.
-const Login = LoginPage;
-const Dashboard = DashboardPage;
-const ItemBank = ItemBankPage;
-const ResponseLog = ResponseLogPage;
-const Notifications = NotificationsPage;
-const Profile = ProfilePage;
-const Settings = SettingsPage;
-const Admin = AdminPage;
+// Every feature page is its own chunk, loaded on first visit.
+const Login = lazy(LoginPage);
+const Dashboard = lazy(DashboardPage);
+const ItemBank = lazy(ItemBankPage);
+const ResponseLog = lazy(ResponseLogPage);
+const Notifications = lazy(NotificationsPage);
+const Profile = lazy(ProfilePage);
+const Settings = lazy(SettingsPage);
+const Admin = lazy(AdminPage);
 
 export const routes = [
   {

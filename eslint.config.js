@@ -7,7 +7,7 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 const featureNames = ['auth', 'item-bank', 'dashboard', 'notifications', 'settings', 'admin', 'response-log'];
 
 export default [
-  { ignores: ['dist', 'dist-profiling', 'public/mockServiceWorker.js', 'coverage'] },
+  { ignores: ['dist', 'dist-profiling', 'dist-analyze', 'public/mockServiceWorker.js', 'coverage'] },
   js.configs.recommended,
   {
     files: ['**/*.{js,jsx}'],

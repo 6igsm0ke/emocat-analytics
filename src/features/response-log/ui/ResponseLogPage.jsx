@@ -1,14 +1,17 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useDocumentTitle } from '@/shared/hooks';
 import { useAppDispatch } from '@/shared/lib';
-import { AsyncView, Button, PageHeader } from '@/shared/ui';
+import { AsyncView, Button, PageHeader, Spinner } from '@/shared/ui';
 import { fetchResponses, selectResponses, selectResponsesRequest } from '../model/responseLogSlice';
 import { filterRows, itemFit, sortRows, summarise, toRows } from '../model/responseStats';
-import { ItemFitPanel } from './ItemFitPanel';
 import { LogFilters } from './LogFilters';
 import { LogSummary } from './LogSummary';
 import { ResponseTable } from './ResponseTable';
+
+// The chart library is 127 kB gzipped and most visits never open this panel, so it is a chunk of its own.
+const loadItemFit = () => import('./ItemFitPanel');
+const ItemFitPanel = lazy(() => loadItemFit().then((module) => ({ default: module.ItemFitPanel })));
 
 /** Container: loads the log and owns the filters, the sorting and the flagged rows. */
 export default function ResponseLogPage() {
@@ -54,7 +57,13 @@ export default function ResponseLogPage() {
         title="Response log"
         subtitle="Every answer given in the adaptive tests, next to what the 3PL model expected."
         actions={
-          <Button variant="secondary" size="small" aria-expanded={showFit} onClick={() => setShowFit(!showFit)}>
+          <Button
+            variant="secondary"
+            size="small"
+            aria-expanded={showFit}
+            onPointerEnter={loadItemFit}
+            onClick={() => setShowFit(!showFit)}
+          >
             {showFit ? 'Hide item fit' : 'Show item fit'}
           </Button>
         }
@@ -67,7 +76,11 @@ export default function ResponseLogPage() {
         hasData={responses.length > 0}
       >
         <LogSummary summary={summary} flagged={flagged.size} />
-        {fit && <ItemFitPanel fit={fit} />}
+        {fit && (
+          <Suspense fallback={<Spinner label="Loading the chart…" />}>
+            <ItemFitPanel fit={fit} />
+          </Suspense>
+        )}
         <LogFilters filters={filters} subjects={subjects} onChange={changeFilters} />
         <ResponseTable responses={visible} sort={sort} flagged={flagged} onSort={changeSort} onToggleFlag={toggleFlag} />
       </AsyncView>

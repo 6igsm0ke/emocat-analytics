@@ -7,4 +7,4 @@ export {
   settingsInitialState,
   settingsSlice,
 } from './model/settingsSlice';
-export { default as SettingsPage } from './ui/SettingsPage';
+export const SettingsPage = () => import('./ui/SettingsPage');

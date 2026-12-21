@@ -13,8 +13,8 @@ export {
 export { RequireAuth } from './ui/RequireAuth';
 export { RequireRole } from './ui/RequireRole';
 export { UserMenu } from './ui/UserMenu';
-export { default as LoginPage } from './ui/LoginPage';
-export { default as ProfilePage } from './ui/ProfilePage';
+export const LoginPage = () => import('./ui/LoginPage');
+export const ProfilePage = () => import('./ui/ProfilePage');
 
 /** @typedef {import('./model/authSlice').AuthDeps} AuthDeps */
 /** @typedef {import('./api/authApi').AuthApi} AuthApi */

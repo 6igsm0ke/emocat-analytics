@@ -1,6 +1,7 @@
 node_modules
 dist
 dist-profiling
+dist-analyze
 coverage
 *.log
 .DS_Store

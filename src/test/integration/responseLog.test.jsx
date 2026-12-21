@@ -27,6 +27,16 @@ describe('response log', () => {
     expect(seconds).toEqual([...seconds].sort((a, b) => a - b));
   }, 30_000);
 
+  it('loads the item fit chart only when it is opened', async () => {
+    const { user } = renderApp('/responses');
+    const button = await screen.findByRole('button', { name: 'Show item fit' });
+    await screen.findByRole('table', { name: 'Responses' });
+    expect(screen.queryByRole('heading', { name: 'Item fit' })).not.toBeInTheDocument();
+    await user.click(button);
+    expect(await screen.findByRole('heading', { name: 'Item fit' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Furthest from the model' })).toBeInTheDocument();
+  }, 30_000);
+
   it('says so when nothing matches', async () => {
     const { user } = renderApp('/responses');
     await user.click(await screen.findByLabelText('Search answers'));

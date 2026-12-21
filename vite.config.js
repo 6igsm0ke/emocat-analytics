@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { visualizer } from 'rollup-plugin-visualizer';
 import { fileURLToPath, URL } from 'node:url';
 
 // `npm run build:profiling`: a production build that React DevTools can profile. React's profiling
@@ -7,7 +8,11 @@ import { fileURLToPath, URL } from 'node:url';
 const profilingAlias = { 'react-dom/client': 'react-dom/profiling' };
 
 export default defineConfig(({ mode }) => ({
-  plugins: [react()],
+  plugins: [
+    react(),
+    // `npm run analyze`: a treemap of what every chunk contains.
+    mode === 'analyze' && visualizer({ filename: 'dist-analyze/treemap.html', gzipSize: true, title: 'EmoCAT bundles' }),
+  ],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

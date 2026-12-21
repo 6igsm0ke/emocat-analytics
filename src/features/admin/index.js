@@ -2,7 +2,7 @@
 export { createAdminApi } from './api/adminApi';
 export { adminSlice, assignTeacher, inviteUser, updateUser } from './model/adminSlice';
 export { roleLabel } from './model/types';
-export { default as AdminPage } from './ui/AdminPage';
+export const AdminPage = () => import('./ui/AdminPage');
 
 /** @typedef {import('./model/adminSlice').AdminDeps} AdminDeps */
 /** @typedef {import('./api/adminApi').AdminApi} AdminApi */
