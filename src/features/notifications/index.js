@@ -2,7 +2,7 @@
 export { createNotificationsApi } from './api/notificationsApi';
 export { fetchNotifications, notificationPushed, notificationsSlice, selectUnreadCount } from './model/notificationsSlice';
 export { NotificationBell } from './ui/NotificationBell';
-export const NotificationsPage = () => import('./ui/NotificationsPage');
+export { default as NotificationsPage } from './ui/NotificationsPage';
 
 /** @typedef {import('./model/notificationsSlice').NotificationsDeps} NotificationsDeps */
 /** @typedef {import('./api/notificationsApi').NotificationsApi} NotificationsApi */

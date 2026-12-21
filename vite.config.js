@@ -2,11 +2,19 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath, URL } from 'node:url';
 
-export default defineConfig({
+// `npm run build:profiling`: a production build that React DevTools can profile. React's profiling
+// bundle records render times, and component names are kept readable.
+const profilingAlias = { 'react-dom/client': 'react-dom/profiling' };
+
+export default defineConfig(({ mode }) => ({
   plugins: [react()],
   resolve: {
-    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+      ...(mode === 'profiling' ? profilingAlias : {}),
+    },
   },
+  esbuild: mode === 'profiling' ? { minifyIdentifiers: false } : {},
   build: {
     rollupOptions: {
       output: {
@@ -26,4 +34,4 @@ export default defineConfig({
     setupFiles: ['./src/test/setup.js'],
     css: { modules: { classNameStrategy: 'non-scoped' } },
   },
-});
+}));
