@@ -27,6 +27,7 @@ Sequence of an optimistic item move: [docs/move-item-sequence.png](docs/move-ite
 | `auth` | Sign in, session restore, protected routes, profile editing | Container/Presenter, route guard, token storage via DI |
 | `item-bank` | Subjects and items on a lifecycle board (Draft → Pilot → Active → Retired), filters, new drafts, IRT curves P(θ) and I(θ) | Optimistic updates with rollback, memoised selectors, request cancellation |
 | `dashboard` | KPIs, distribution of θ, emotional state before and after the test, class table, weekly sessions | Data visualisation (Recharts), stale-while-revalidate refresh |
+| `response-log` | 5,000 test answers with search, filters, sorting, flags and item fit | Virtualised table, memoised calculations, a lazily loaded chart |
 | `notifications` | Bell with unread count in the header, dropdown, inbox page, polling | A component that reacts to other features without importing them |
 | `settings` | Theme, notification preferences, mock API latency and failure rate | Persisted preferences, demo controls for loading and error states |
 | `admin` | Users (search, roles, activation, invitations) and class–teacher assignment, for administrators only | Server-side search and paging, pessimistic updates, role-based route guard |
@@ -112,16 +113,42 @@ These rules are enforced twice: by ESLint (`no-restricted-imports` per folder, s
 ## Testing
 
 ```
-Test Files  12 passed
-     Tests  43 passed
+Test Files  15 passed
+     Tests  54 passed
 ```
 
 | Level | Files | Covers |
 | --- | --- | --- |
-| Unit | `irt.test.js`, `itemBankSlice.test.js`, `dashboardSlice.test.js`, `adminSlice.test.js`, `httpClient.test.js`, `persistence.test.js` | 3PL formulas, optimistic update and rollback, pessimistic update, late responses, stale analytics, error mapping |
+| Unit | `irt.test.js`, `itemBankSlice.test.js`, `dashboardSlice.test.js`, `responseStats.test.js`, `lazyPage.test.jsx`, `adminSlice.test.js`, `httpClient.test.js`, `persistence.test.js` | 3PL formulas, optimistic update and rollback, pessimistic update, late responses, stale analytics, error mapping |
 | Store | `listeners.test.js` | Cross-feature rules with fully faked services (DI) |
 | Integration | `test/integration/*.test.jsx` | Real app and store against the MSW mock API: sign-in, dashboard loading/error/retry, item bank flows, admin search/roles/invites and access by role |
 | Architecture | `test/architecture.test.js` | Dependency rules between layers |
+
+## Performance
+
+The response log was built twice for assignment 2: the tag `a2-initial` is a plain version that renders all 5,000 rows, `a2-optimized` is the same page after profiling. Each technique is a commit of its own between the two tags.
+
+![Waiting time after each step](docs/performance/steps.png)
+
+| Median of 3 runs, production build | Initial | Optimized | Change |
+| --- | --- | --- | --- |
+| Open the page | 2,048 ms | 115 ms | −94% |
+| Sort by a column | 1,225 ms | 16 ms | −99% |
+| Flag one row | 432 ms | 14 ms | −97% |
+| Type one character in the search | 398 ms | 8 ms | −98% |
+| DOM elements | 80,136 | 470 | −99% |
+| JavaScript downloaded for the sign-in page | 370 kB | 236 kB | −36% |
+
+Measured on a Ryzen 5 5600H in Chrome 159. To repeat it (Chrome must be installed; raw results are in `perf/results`):
+
+```bash
+npm run build && npm run build:profiling
+node perf/interactions.mjs my-run      # waiting times, React render times, DOM and memory
+node perf/load.mjs my-run              # first load on a slow connection and CPU
+npm run analyze                        # dist-analyze/treemap.html: what is in every bundle
+```
+
+`dist-profiling` is a production build that React DevTools can profile.
 
 ## Design
 

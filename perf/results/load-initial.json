@@ -1,0 +1,28 @@
+{
+  "/login": {
+    "shownMs": 3175,
+    "range": [2950, 3182],
+    "jsKB": 370,
+    "files": [
+      "browser-DC8_oUqt.js",
+      "charts-CfksE50y.js",
+      "config-6GL8o5UD.js",
+      "index-DU2XLFQH.js",
+      "react-F78G-NK2.js",
+      "redux-DdX7ajxo.js"
+    ]
+  },
+  "/responses": {
+    "shownMs": 14002,
+    "range": [13977, 24244],
+    "jsKB": 370,
+    "files": [
+      "browser-DC8_oUqt.js",
+      "charts-CfksE50y.js",
+      "config-6GL8o5UD.js",
+      "index-DU2XLFQH.js",
+      "react-F78G-NK2.js",
+      "redux-DdX7ajxo.js"
+    ]
+  }
+}

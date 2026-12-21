@@ -1,0 +1,85 @@
+{
+  "label": "s4-lazy",
+  "runs": 3,
+  "latencyMs": {
+    "open": 124.1,
+    "type": 8.9,
+    "sort": 16.8,
+    "flag": 14.2
+  },
+  "latencyRange": {
+    "open": [112.6, 139.3],
+    "type": [3.6, 18.1],
+    "sort": [15.8, 17.1],
+    "flag": [11.1, 15.1]
+  },
+  "reactMs": {
+    "open": 27.7,
+    "type": 2.5,
+    "sort": 8.8,
+    "flag": 0.7
+  },
+  "reactRange": {
+    "open": [26.6, 31.3],
+    "type": [2.1, 3.3],
+    "sort": [8.3, 10.4],
+    "flag": [0.5, 0.8]
+  },
+  "components": {
+    "open": {
+      "commits": 5,
+      "total": 117,
+      "top": [
+        ["VirtualRow", 38],
+        ["ShareBar", 19],
+        ["Badge", 19],
+        ["Link", 7],
+        ["NavLink", 5],
+        ["RenderedRoute", 3]
+      ]
+    },
+    "flag": {
+      "commits": 1,
+      "total": 44,
+      "top": [
+        ["VirtualRow", 38],
+        ["PageHeader", 1],
+        ["Button", 1],
+        ["AsyncView", 1],
+        ["List", 1],
+        ["ShareBar", 1]
+      ]
+    },
+    "sort": {
+      "commits": 1,
+      "total": 80,
+      "top": [
+        ["VirtualRow", 38],
+        ["ShareBar", 19],
+        ["Badge", 19],
+        ["PageHeader", 1],
+        ["Button", 1],
+        ["AsyncView", 1]
+      ]
+    },
+    "type": {
+      "commits": 1,
+      "total": 86,
+      "top": [
+        ["VirtualRow", 38],
+        ["ShareBar", 19],
+        ["Badge", 19],
+        ["SelectField", 2],
+        ["Chevron", 2],
+        ["PageHeader", 1]
+      ]
+    }
+  },
+  "heapMB": 9,
+  "domElements": 470,
+  "scroll": {
+    "worstFrame": 20.8,
+    "slowFrames": 0,
+    "moved": 21600
+  }
+}

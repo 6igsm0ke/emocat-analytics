@@ -1,0 +1,85 @@
+{
+  "label": "s1-usememo",
+  "runs": 3,
+  "latencyMs": {
+    "open": 1003.8,
+    "type": 115.1,
+    "sort": 936.8,
+    "flag": 109.6
+  },
+  "latencyRange": {
+    "open": [971.6, 1005.7],
+    "type": [99.9, 172.7],
+    "sort": [859.5, 1021.1],
+    "flag": [106.6, 113.4]
+  },
+  "reactMs": {
+    "open": 232.9,
+    "type": 48.9,
+    "sort": 62,
+    "flag": 54.1
+  },
+  "reactRange": {
+    "open": [213.1, 247.2],
+    "type": [16.6, 60.9],
+    "sort": [59.3, 72.2],
+    "flag": [40.3, 67.5]
+  },
+  "components": {
+    "open": {
+      "commits": 3,
+      "total": 15045,
+      "top": [
+        ["ResponseRow", 5000],
+        ["ShareBar", 5000],
+        ["Badge", 5000],
+        ["Link", 7],
+        ["NavLink", 5],
+        ["RenderedRoute", 3]
+      ]
+    },
+    "flag": {
+      "commits": 1,
+      "total": 15013,
+      "top": [
+        ["ResponseRow", 5000],
+        ["ShareBar", 5000],
+        ["Badge", 5000],
+        ["SelectField", 2],
+        ["Chevron", 2],
+        ["ResponseLogPage", 1]
+      ]
+    },
+    "sort": {
+      "commits": 1,
+      "total": 15013,
+      "top": [
+        ["ResponseRow", 5000],
+        ["ShareBar", 5000],
+        ["Badge", 5000],
+        ["SelectField", 2],
+        ["Chevron", 2],
+        ["ResponseLogPage", 1]
+      ]
+    },
+    "type": {
+      "commits": 1,
+      "total": 4744,
+      "top": [
+        ["ResponseRow", 1577],
+        ["ShareBar", 1577],
+        ["Badge", 1577],
+        ["SelectField", 2],
+        ["Chevron", 2],
+        ["ResponseLogPage", 1]
+      ]
+    }
+  },
+  "heapMB": 30.9,
+  "domElements": 80136,
+  "scroll": {
+    "worstFrame": 32.2,
+    "slowFrames": 2,
+    "moved": 21600
+  }
+}

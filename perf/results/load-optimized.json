@@ -1,0 +1,36 @@
+{
+  "/login": {
+    "shownMs": 2292,
+    "range": [2265, 2292],
+    "jsKB": 236,
+    "files": [
+      "Fields-Dhpsm9Hr.js",
+      "LoginPage-PcW4tSvD.js",
+      "browser-DC8_oUqt.js",
+      "config-6GL8o5UD.js",
+      "index-B9eZ5hWg.js",
+      "react-BACosk0O.js",
+      "redux-DnqJOokZ.js",
+      "useDocumentTitle-CSvHfakM.js"
+    ]
+  },
+  "/responses": {
+    "shownMs": 3074,
+    "range": [3069, 3100],
+    "jsKB": 245,
+    "files": [
+      "AsyncView-BjEruXDB.js",
+      "Badge-D6wA7yqC.js",
+      "Fields-Dhpsm9Hr.js",
+      "PageHeader-DnyYebO0.js",
+      "ResponseLogPage-BqiNLqOP.js",
+      "ShareBar-tYWfRFza.js",
+      "browser-DC8_oUqt.js",
+      "config-6GL8o5UD.js",
+      "index-B9eZ5hWg.js",
+      "react-BACosk0O.js",
+      "redux-DnqJOokZ.js",
+      "useDocumentTitle-CSvHfakM.js"
+    ]
+  }
+}

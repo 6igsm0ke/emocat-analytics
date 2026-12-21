@@ -1,0 +1,30 @@
+{
+  "initial": {
+    "flag": {
+      "script": 366,
+      "style": 0,
+      "layout": 0,
+      "task": 444
+    },
+    "sort": {
+      "script": 565,
+      "style": 142,
+      "layout": 454,
+      "task": 1595
+    }
+  },
+  "optimized": {
+    "flag": {
+      "script": 3,
+      "style": 0,
+      "layout": 0,
+      "task": 10
+    },
+    "sort": {
+      "script": 11,
+      "style": 1,
+      "layout": 2,
+      "task": 23
+    }
+  }
+}
