@@ -7,7 +7,7 @@ const total = () => screen.getByTestId('log-total');
 
 describe('response log', () => {
   it('loads 5,000 answers, searches, flags and sorts', async () => {
-    const { user } = renderApp('/responses');
+    const { user } = renderApp('/responses', { userId: 'u-14' });
     expect(await screen.findByRole('table', { name: 'Responses' })).toHaveAttribute('aria-rowcount', '5001');
     expect(total()).toHaveTextContent('5,000');
 
@@ -28,7 +28,7 @@ describe('response log', () => {
   }, 30_000);
 
   it('loads the item fit chart only when it is opened', async () => {
-    const { user } = renderApp('/responses');
+    const { user } = renderApp('/responses', { userId: 'u-14' });
     const button = await screen.findByRole('button', { name: 'Show item fit' });
     await screen.findByRole('table', { name: 'Responses' });
     expect(screen.queryByRole('heading', { name: 'Item fit' })).not.toBeInTheDocument();
@@ -38,7 +38,7 @@ describe('response log', () => {
   }, 30_000);
 
   it('says so when nothing matches', async () => {
-    const { user } = renderApp('/responses');
+    const { user } = renderApp('/responses', { userId: 'u-14' });
     await user.click(await screen.findByLabelText('Search answers'));
     await user.paste('no such answer');
     expect(await screen.findByText('No answers match these filters')).toBeInTheDocument();

@@ -12,7 +12,7 @@ describe('admin', () => {
     await screen.findByRole('table', { name: 'Users' });
     expect(within(screen.getByRole('navigation', { name: 'Main' })).getByRole('link', { name: 'Admin' })).toBeInTheDocument();
     expect(userRows()).toHaveLength(8);
-    expect(screen.getByText('1–8 of 13')).toBeInTheDocument();
+    expect(screen.getByText('1–8 of 14')).toBeInTheDocument();
 
     await user.type(screen.getByLabelText('Search users'), 'dana');
 
@@ -42,7 +42,7 @@ describe('admin', () => {
     await screen.findByRole('table', { name: 'Users' });
 
     await user.click(screen.getByRole('button', { name: 'Next' }));
-    expect(await screen.findByText('9–13 of 13')).toBeInTheDocument();
+    expect(await screen.findByText('9–14 of 14')).toBeInTheDocument();
     await user.selectOptions(await screen.findByLabelText('Role of School Admin'), 'teacher');
 
     expect(await screen.findByRole('alert')).toHaveTextContent('You cannot remove your own administrator rights.');
@@ -71,7 +71,7 @@ describe('admin', () => {
     await user.click(within(form).getByRole('button', { name: 'Send invite' }));
 
     await waitFor(() => expect(bell).toHaveAccessibleName(/3 unread/));
-    expect(await screen.findByText('1–8 of 14')).toBeInTheDocument();
+    expect(await screen.findByText('1–8 of 15')).toBeInTheDocument();
     expect(userRows()[0]).toHaveTextContent('Aigerim Bekova');
     expect(screen.getByLabelText('Role of Aigerim Bekova')).toHaveValue('psychologist');
     expect(screen.queryByRole('form', { name: 'Invite a user' })).not.toBeInTheDocument();
