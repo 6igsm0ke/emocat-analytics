@@ -6,6 +6,7 @@ import { notificationsSlice } from '@/features/notifications';
 import { itemBankSlice } from '@/features/item-bank';
 import { responseLogSlice } from '@/features/response-log';
 import { settingsSlice } from '@/features/settings';
+import { studentsSlice } from '@/features/students';
 import { registerListeners } from './listeners';
 
 /** Each feature registers its own slice under its own key; the root knows nothing about their internals. */
@@ -17,6 +18,7 @@ const rootReducer = combineSlices(
   settingsSlice,
   adminSlice,
   responseLogSlice,
+  studentsSlice,
 );
 
 /** On sign-out, drop every user-specific slice but keep device settings. */
