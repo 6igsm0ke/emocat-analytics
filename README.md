@@ -28,6 +28,7 @@ Sequence of an optimistic item move: [docs/move-item-sequence.png](docs/move-ite
 | `item-bank` | Subjects and items on a lifecycle board (Draft → Pilot → Active → Retired), filters, new drafts, IRT curves P(θ) and I(θ) | Optimistic updates with rollback, memoised selectors, request cancellation |
 | `dashboard` | KPIs, distribution of θ, emotional state before and after the test, class table, weekly sessions | Data visualisation (Recharts), stale-while-revalidate refresh |
 | `response-log` | 5,000 test answers with search, filters, sorting, flags and item fit | Virtualised table, memoised calculations, a lazily loaded chart |
+| `students` | Search students, filter by class and level, open one student's results; wellbeing for the psychologist | Nested routes, filters in the address, cancellable search, access by permission |
 | `notifications` | Bell with unread count in the header, dropdown, inbox page, polling | A component that reacts to other features without importing them |
 | `settings` | Theme, notification preferences, mock API latency and failure rate | Persisted preferences, demo controls for loading and error states |
 | `admin` | Users (search, roles, activation, invitations) and class–teacher assignment, for administrators only | Server-side search and paging, pessimistic updates, role-based route guard |
@@ -41,7 +42,7 @@ npm install
 npm run dev          # http://localhost:5173
 ```
 
-Sign in with **teacher@emocat.dev / demo1234**, or as an administrator with **admin@emocat.dev / demo1234** to see the *Admin* page.
+Sign in with one of the demo accounts below, password **demo1234**.
 
 | Command | Purpose |
 | --- | --- |
@@ -60,7 +61,7 @@ Copy `.env.example` to `.env.local` and set `VITE_API_URL=https://your-api`. Whe
 
 - **Loading states:** Settings → Mock API → Response delay (for example 2000 ms).
 - **Error states:** Settings → Mock API → Failure rate 100%, then open any page and press *Try again* after lowering it. The failure rate is never restored after a reload, so the app always starts from a working API.
-- **Optimistic update with rollback:** in *Item bank → Mathematics*, move "Probability of a sum of 7 with two dice" (140 responses) to *Active*. The card moves at once, the server rejects it (an item needs at least 200 pilot responses), and the card returns to *Pilot* with an explanation.
+- **Optimistic update with rollback:** as the manager, in *Item bank → Mathematics*, move "Probability of a sum of 7 with two dice" (140 responses) to *Active*. The card moves at once, the server rejects it (an item needs at least 200 pilot responses), and the card returns to *Pilot* with an explanation.
 - **Cross-feature communication:** move "Slope of the line through (1, 2) and (4, 11)" (230 responses) to *Active*. The bell count rises and the dashboard reloads its numbers on the next visit, although neither feature imports the item bank.
 
 ## Project structure
@@ -113,8 +114,8 @@ These rules are enforced twice: by ESLint (`no-restricted-imports` per folder, s
 ## Testing
 
 ```
-Test Files  15 passed
-     Tests  54 passed
+Test Files  19 passed
+     Tests  105 passed
 ```
 
 | Level | Files | Covers |
@@ -123,6 +124,22 @@ Test Files  15 passed
 | Store | `listeners.test.js` | Cross-feature rules with fully faked services (DI) |
 | Integration | `test/integration/*.test.jsx` | Real app and store against the MSW mock API: sign-in, dashboard loading/error/retry, item bank flows, admin search/roles/invites and access by role |
 | Architecture | `test/architecture.test.js` | Dependency rules between layers |
+
+## Roles and access
+
+| Permission | Teacher (regular user) | Manager | Psychologist | Administrator |
+| --- | --- | --- | --- | --- |
+| Demo account | teacher@emocat.dev | manager@emocat.dev | madina.seitova@emocat.dev | admin@emocat.dev |
+| `students:view` | own classes | all | all | all |
+| `students:wellbeing` | – | – | yes | – |
+| `items:draft` | yes | yes | – | yes |
+| `items:manage` | – | yes | – | yes |
+| `responses:view` | – | yes | – | yes |
+| `users:manage` | – | – | – | yes |
+
+The interface asks for permissions, never for roles (`features/auth/model/permissions.js`). `RequirePermission` guards routes, `useCan()` hides actions, and the mock server checks every request again with a table of its own. `test/permissions.test.js` calls the server as every role and compares the two tables.
+
+![Routes, layouts and guards](docs/access/routes.png)
 
 ## Performance
 
