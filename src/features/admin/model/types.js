@@ -1,7 +1,7 @@
 /**
  * Domain types of the admin feature.
  *
- * @typedef {'teacher' | 'psychologist' | 'admin'} Role
+ * @typedef {'teacher' | 'manager' | 'psychologist' | 'admin'} Role
  *
  * @typedef {object} AdminUser A staff account as an administrator sees it (never with a password).
  * @property {string} id
@@ -51,6 +51,7 @@
 
 export const ROLES = [
   { value: 'teacher', label: 'Teacher' },
+  { value: 'manager', label: 'Manager' },
   { value: 'psychologist', label: 'Psychologist' },
   { value: 'admin', label: 'Administrator' },
 ];

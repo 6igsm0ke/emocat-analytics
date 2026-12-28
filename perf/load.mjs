@@ -11,7 +11,7 @@ const median = (xs) => [...xs].sort((a, b) => a - b)[xs.length >> 1];
 const server = await serve(dir, Number(port));
 const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--disable-extensions'] });
 const session = () => {
-  sessionStorage.setItem('emocat:token', 'mock-token-u-1');
+  sessionStorage.setItem('emocat:token', 'mock-token-u-14');
   localStorage.setItem(
     'emocat:settings',
     JSON.stringify({ theme: 'light', notifyOnItemChanges: true, pollIntervalSec: 0, mockApi: { latencyMs: 0, failureRate: 0 } }),

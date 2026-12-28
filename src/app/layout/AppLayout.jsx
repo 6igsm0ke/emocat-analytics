@@ -1,28 +1,30 @@
 import { Suspense } from 'react';
 import { useSelector } from 'react-redux';
 import { Link, NavLink, Outlet } from 'react-router-dom';
-import { selectIsAdmin, UserMenu } from '@/features/auth';
+import { selectPermissions, UserMenu } from '@/features/auth';
 import { NotificationBell, selectUnreadCount } from '@/features/notifications';
 import { selectPollIntervalMs } from '@/features/settings';
 import { env } from '@/shared/config/env';
+import { AccessProvider } from '@/shared/lib';
 import { Logo, Spinner } from '@/shared/ui';
 import styles from './layout.module.css';
 
 const NAV = [
   { to: '/dashboard', label: 'Dashboard' },
   { to: '/items', label: 'Item bank' },
-  { to: '/responses', label: 'Responses' },
+  { to: '/students', label: 'Students', permission: 'students:view' },
+  { to: '/responses', label: 'Responses', permission: 'responses:view' },
   { to: '/notifications', label: 'Notifications' },
   { to: '/settings', label: 'Settings' },
-  { to: '/admin', label: 'Admin', adminOnly: true },
+  { to: '/admin', label: 'Admin', permission: 'users:manage' },
 ];
 
 /** Application shell. It composes widgets from several features without them knowing about each other. */
 export function AppLayout() {
   const unread = useSelector(selectUnreadCount);
   const pollIntervalMs = useSelector(selectPollIntervalMs);
-  const isAdmin = useSelector(selectIsAdmin);
-  const nav = NAV.filter((item) => !item.adminOnly || isAdmin);
+  const permissions = useSelector(selectPermissions);
+  const nav = NAV.filter((item) => !item.permission || permissions.includes(item.permission));
 
   return (
     <div className={styles.shell}>
@@ -51,9 +53,11 @@ export function AppLayout() {
         </div>
       </header>
       <main className={styles.content}>
-        <Suspense fallback={<Spinner />}>
-          <Outlet />
-        </Suspense>
+        <AccessProvider permissions={permissions}>
+          <Suspense fallback={<Spinner />}>
+            <Outlet />
+          </Suspense>
+        </AccessProvider>
       </main>
       <footer className={styles.footer}>
         <div className={styles.footerInner}>

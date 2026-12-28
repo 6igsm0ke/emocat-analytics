@@ -44,7 +44,13 @@ function CurveCard() {
           <line key={y} x1="0" x2="260" y1={y} y2={y} stroke="var(--line)" />
         ))}
         <path d="M0 100 C70 100 90 96 120 62 S170 22 260 20 L260 110 L0 110 Z" fill="url(#login-curve)" />
-        <path d="M0 100 C70 100 90 96 120 62 S170 22 260 20" fill="none" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" />
+        <path
+          d="M0 100 C70 100 90 96 120 62 S170 22 260 20"
+          fill="none"
+          stroke="var(--accent)"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
         <line x1="124" x2="124" y1="10" y2="110" stroke="var(--faint)" strokeDasharray="4 4" />
         <circle cx="124" cy="58" r="6" fill="var(--surface)" stroke="var(--accent)" strokeWidth="3" />
         <line x1="0" x2="260" y1="110" y2="110" stroke="var(--line-strong)" />
@@ -96,7 +102,14 @@ export default function LoginPage() {
             {POINTS.map((point) => (
               <li key={point.title} className={styles.point}>
                 <span className={styles.pointIcon} aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
                     {ICONS[point.icon]}
                   </svg>
                 </span>
@@ -117,7 +130,11 @@ export default function LoginPage() {
               <h1 className={styles.authTitle}>Welcome back</h1>
               <p className={styles.authLead}>Sign in to see your classes’ results and the item bank.</p>
             </div>
-            <LoginForm onSubmit={(credentials) => dispatch(login(credentials))} isSubmitting={status === 'loading'} error={error} />
+            <LoginForm
+              onSubmit={(credentials) => dispatch(login(credentials))}
+              isSubmitting={status === 'loading'}
+              error={error}
+            />
           </div>
         </div>
       </div>

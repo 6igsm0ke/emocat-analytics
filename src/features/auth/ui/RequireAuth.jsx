@@ -9,6 +9,6 @@ export function RequireAuth({ children }) {
   const location = useLocation();
 
   if (session === 'unknown') return <Spinner label="Restoring session…" />;
-  if (session === 'anonymous') return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+  if (session === 'anonymous') return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />;
   return <>{children}</>;
 }

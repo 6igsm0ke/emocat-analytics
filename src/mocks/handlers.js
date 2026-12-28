@@ -1,6 +1,8 @@
 import { delay, http, HttpResponse } from 'msw';
 import { mockConfig } from './config';
 import { buildSummary, createDb, createResponses, DEMO_PASSWORD } from './db';
+import { may } from './permissions';
+import { createStudents, searchStudents, studentProfile, studentWellbeing } from './students';
 
 let db = createDb();
 
@@ -11,8 +13,13 @@ export function resetMockDb(now = new Date()) {
 
 const API = '*/api';
 const STATUSES = ['draft', 'pilot', 'active', 'retired'];
-const ROLES = ['teacher', 'psychologist', 'admin'];
-const JOB_TITLES = { teacher: 'Teacher', psychologist: 'School psychologist', admin: 'Administrator' };
+const ROLES = ['teacher', 'manager', 'psychologist', 'admin'];
+const JOB_TITLES = {
+  teacher: 'Teacher',
+  manager: 'Assessment manager',
+  psychologist: 'School psychologist',
+  admin: 'Administrator',
+};
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 /** Business rule of the backend: an item needs this many pilot responses before it can be activated. */
 export const MIN_RESPONSES_TO_ACTIVATE = 200;
@@ -44,11 +51,25 @@ function endpoint(handler, options = { auth: true }) {
   };
 }
 
-/** Like `endpoint`, but only an administrator may call it. */
-function adminEndpoint(handler) {
-  return endpoint((context) =>
-    context.user.role === 'admin' ? handler(context) : error(403, 'Only administrators can do this.'),
-  );
+/** Like `endpoint`, but the caller's role must hold the permission. */
+function guarded(permission, handler, message = 'Your role does not allow this.') {
+  return endpoint((context) => (may(context.user, permission) ? handler(context) : error(403, message)));
+}
+const adminEndpoint = (handler) => guarded('users:manage', handler, 'Only administrators can do this.');
+
+const allStudents = () => (db.students ??= createStudents(db));
+/** A teacher sees the classes they lead, everyone else sees the whole school. */
+const visibleClasses = (user) => (user.role === 'teacher' ? db.classes.filter((c) => c.teacherId === user.id) : db.classes);
+
+/** Wraps a handler that is about one student: checks the permission, then the student, then the class. */
+function studentEndpoint(permission, handler) {
+  return guarded(permission, ({ params, user }) => {
+    const student = allStudents().find((s) => s.id === params.studentId);
+    if (!student) return error(404, 'There is no such student.');
+    const cls = visibleClasses(user).find((c) => c.id === student.classId);
+    if (!cls) return error(403, 'This student is in a class you do not lead.');
+    return handler(student, cls);
+  });
 }
 
 const isActiveTeacher = (user) => Boolean(user?.active && user.role === 'teacher');
@@ -112,7 +133,7 @@ export const handlers = [
   ),
   http.post(
     `${API}/subjects/:subjectId/items`,
-    endpoint(async ({ request, params, user }) => {
+    guarded('items:draft', async ({ request, params, user }) => {
       const body = await request.json();
       if (!body.stem || body.stem.trim().length < 5) return error(422, 'Question text must be at least 5 characters.');
       const now = new Date().toISOString();
@@ -135,7 +156,7 @@ export const handlers = [
   ),
   http.patch(
     `${API}/items/:itemId`,
-    endpoint(async ({ request, params }) => {
+    guarded('items:manage', async ({ request, params }) => {
       const item = db.items.find((i) => i.id === params.itemId);
       if (!item) return error(404, 'Item not found.');
       const body = await request.json();
@@ -153,7 +174,7 @@ export const handlers = [
   ),
   http.delete(
     `${API}/items/:itemId`,
-    endpoint(({ params }) => {
+    guarded('items:manage', ({ params }) => {
       const before = db.items.length;
       db.items = db.items.filter((i) => i.id !== params.itemId);
       return db.items.length === before ? error(404, 'Item not found.') : new HttpResponse(null, { status: 204 });
@@ -163,7 +184,27 @@ export const handlers = [
   http.get(
     `${API}/responses`,
     // Built on first use: the other pages do not pay for 5,000 rows.
-    endpoint(() => HttpResponse.json((db.responses ??= createResponses(db)))),
+    guarded('responses:view', () => HttpResponse.json((db.responses ??= createResponses(db)))),
+  ),
+
+  http.get(
+    `${API}/students`,
+    guarded('students:view', ({ request, user }) => {
+      const params = new URL(request.url).searchParams;
+      const classes = visibleClasses(user).map(({ id, name }) => ({ id, name }));
+      const matches = searchStudents(allStudents(), classes, params);
+      const pageSize = Math.min(100, positiveInt(params.get('pageSize'), 10));
+      const page = positiveInt(params.get('page'), 1);
+      return HttpResponse.json({ items: matches.slice((page - 1) * pageSize, page * pageSize), total: matches.length, classes });
+    }),
+  ),
+  http.get(
+    `${API}/students/:studentId`,
+    studentEndpoint('students:view', (student, cls) => HttpResponse.json(studentProfile(student, allStudents(), cls))),
+  ),
+  http.get(
+    `${API}/students/:studentId/wellbeing`,
+    studentEndpoint('students:wellbeing', (student) => HttpResponse.json(studentWellbeing(student))),
   ),
 
   http.get(

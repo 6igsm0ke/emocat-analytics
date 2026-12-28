@@ -46,6 +46,10 @@ export function LoginForm({ onSubmit, isSubmitting, error }) {
       <p className={styles.hint}>
         Teacher: <strong>teacher@emocat.dev</strong> / <strong>demo1234</strong>
         <br />
+        Manager: <strong>manager@emocat.dev</strong> / <strong>demo1234</strong>
+        <br />
+        Psychologist: <strong>madina.seitova@emocat.dev</strong> / <strong>demo1234</strong>
+        <br />
         Admin: <strong>admin@emocat.dev</strong> / <strong>demo1234</strong>
       </p>
     </form>

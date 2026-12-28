@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useDebouncedValue } from '@/shared/hooks';
-import { useAppDispatch } from '@/shared/lib';
+import { useAppDispatch, useCan } from '@/shared/lib';
 import { AsyncView, Button, Card } from '@/shared/ui';
 import {
   createItem,
@@ -28,6 +28,8 @@ import styles from './itemBank.module.css';
 /** Container: owns loading, filtering and mutations for one subject's items. */
 export function ItemBoardContainer({ subjectId }) {
   const dispatch = useAppDispatch();
+  const can = useCan();
+  const canManage = can('items:manage');
   const request = useSelector(selectItemsRequest);
   const columns = useSelector(selectBoardColumns);
   const hasItems = useSelector(selectAllItems).length > 0;
@@ -57,9 +59,11 @@ export function ItemBoardContainer({ subjectId }) {
 
   return (
     <div className={styles.stack}>
-      <Card variant="sunken" title="Add an item">
-        <NewItemForm subjectId={subjectId} onCreate={handleCreate} />
-      </Card>
+      {can('items:draft') && (
+        <Card variant="sunken" title="Add an item">
+          <NewItemForm subjectId={subjectId} onCreate={handleCreate} />
+        </Card>
+      )}
       {mutationError && (
         <div className={styles.banner} role="alert">
           <span className={styles.bannerIcon} aria-hidden="true">
@@ -84,8 +88,8 @@ export function ItemBoardContainer({ subjectId }) {
             columns={columns}
             pendingIds={pendingIds}
             selectedId={selected?.id ?? null}
-            onMove={handleMove}
-            onDelete={handleDelete}
+            onMove={canManage ? handleMove : undefined}
+            onDelete={canManage ? handleDelete : undefined}
             onSelect={handleSelect}
           />
         </AsyncView>

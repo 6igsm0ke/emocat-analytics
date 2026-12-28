@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { ApiError } from '@/shared/api';
 import { initialAsyncState, toErrorMessage } from '@/shared/lib';
+import { permissionsOf } from './permissions';
 
 /**
  * Services this feature needs; injected as the thunk `extra` argument by the composition root.
@@ -109,10 +110,10 @@ export const authSlice = createSlice({
     selectSessionStatus: (state) => state.session,
     selectLoginState: (state) => state.login,
     selectProfileUpdateState: (state) => state.profileUpdate,
-    selectIsAdmin: (state) => state.user?.role === 'admin',
+    selectPermissions: (state) => permissionsOf(state.user?.role),
   },
 });
 
 export const { sessionExpired, loginErrorCleared } = authSlice.actions;
-export const { selectCurrentUser, selectSessionStatus, selectLoginState, selectProfileUpdateState, selectIsAdmin } =
+export const { selectCurrentUser, selectSessionStatus, selectLoginState, selectProfileUpdateState, selectPermissions } =
   authSlice.selectors;

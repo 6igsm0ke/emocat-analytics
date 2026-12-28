@@ -6,12 +6,12 @@ export {
   logout,
   restoreSession,
   selectCurrentUser,
-  selectIsAdmin,
+  selectPermissions,
   selectSessionStatus,
   sessionExpired,
 } from './model/authSlice';
 export { RequireAuth } from './ui/RequireAuth';
-export { RequireRole } from './ui/RequireRole';
+export { RequirePermission } from './ui/RequirePermission';
 export { UserMenu } from './ui/UserMenu';
 export const LoginPage = () => import('./ui/LoginPage');
 export const ProfilePage = () => import('./ui/ProfilePage');

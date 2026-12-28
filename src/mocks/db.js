@@ -93,6 +93,7 @@ const STAFF = [
   ['u-3', 'Dana Ospanova', 'dana.ospanova@emocat.dev', 'Mathematics teacher', 'teacher', 95],
   ['u-4', 'Arman Kenzhebek', 'arman.kenzhebek@emocat.dev', 'Physics teacher', 'teacher', 60 * 5],
   ['u-5', 'Aliya Nurlanova', 'aliya.nurlanova@emocat.dev', 'Reading literacy teacher', 'teacher', 60 * 26],
+  ['u-14', 'Zarina Abenova', 'manager@emocat.dev', 'Assessment manager', 'manager', 25],
   ['u-6', 'Madina Seitova', 'madina.seitova@emocat.dev', 'School psychologist', 'psychologist', 45],
   ['u-7', 'Yerlan Abenov', 'yerlan.abenov@emocat.dev', 'Chemistry teacher', 'teacher', 60 * 24 * 3],
   ['u-8', 'Gulnara Tulegenova', 'gulnara.tulegenova@emocat.dev', 'Biology teacher', 'teacher', 60 * 7],
